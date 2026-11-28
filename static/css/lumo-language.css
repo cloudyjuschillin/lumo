@@ -519,30 +519,49 @@ html[dir="rtl"] .steps span {
 /* Bottom navigation */
 nav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px 6px;
     background: var(--card);
     border-top: 1px solid var(--line);
 }
 
 nav button {
-    min-height: 56px;
+    min-height: 52px;
     border: 0;
+    border-radius: 12px;
     background: none;
     color: var(--muted);
     font-size: .8em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
     display: grid;
     place-items: center;
-    gap: .1rem;
-    padding: .3rem 0;
+    gap: .15rem;
+    padding: .35rem .25rem;
+    touch-action: manipulation;
+    transition: background-color .15s ease, color .15s ease;
 }
 
 nav button .ic {
-    font-size: 1.3em;
+    font-size: 1.25em;
 }
 
 nav button.active {
     color: var(--teal);
+    background: #e6f4f1;
     font-weight: 700;
+}
+
+.phone.contrast nav button.active {
+    background: #e6e6e6;
+}
+
+@media (hover: hover) {
+    nav button:hover {
+        color: var(--teal);
+        background: rgba(15, 118, 110, .06);
+    }
 }
 
 nav.hidden {
@@ -699,6 +718,11 @@ nav.hidden {
     .status .language-picker select {
         max-width: 102px;
         padding: 0 8px;
+    }
+
+    nav button {
+        font-size: .72em;
+        padding: .3rem .15rem;
     }
 }
 
