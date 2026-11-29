@@ -107,7 +107,7 @@ def log_chat(sid, user_text, reply_text):
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("human-development.html")
 
 
 @app.route("/learn")
@@ -120,9 +120,9 @@ def signup():
     return render_template("signup.html")
 
 
-@app.route("/human-development")
-def human_development():
-    return render_template("human-development.html")
+@app.route("/index")
+def index():
+    return render_template("index.html")
 
 
 LEGACY_PAGES = {

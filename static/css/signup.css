@@ -737,14 +737,6 @@ a {
         padding-inline: 16px;
     }
 
-    .form-top {
-        gap: 8px 10px;
-    }
-
-    .back-link {
-        font-size: 12px;
-    }
-
     .form-content h2 {
         font-size: 28px;
     }
