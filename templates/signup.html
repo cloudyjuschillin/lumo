@@ -26,6 +26,25 @@
                 <h1 data-lumo-i18n="signupStoryTitle">Find a learning path that fits you.</h1>
                 <p class="story-copy" data-lumo-i18n="signupStoryDescription">Choose what you want to explore and Lumo will point you to a useful next step.</p>
 
+                <div class="teacher-portrait" aria-hidden="true">
+                    <div class="portrait-sun"></div>
+                    <div class="portrait-leaf portrait-leaf-one"></div>
+                    <div class="portrait-leaf portrait-leaf-two"></div>
+                    <svg viewBox="0 0 260 230" role="presentation">
+                        <path d="M130 220c-50 0-86-21-86-52 0-25 24-43 86-43s86 18 86 43c0 31-36 52-86 52Z" fill="#f7eed3"/>
+                        <path d="M87 118c0-31 18-58 43-58s43 27 43 58c0 32-19 55-43 55s-43-23-43-55Z" fill="#d9ad82"/>
+                        <path d="M82 106c5-48 28-68 49-68 27 0 48 21 49 68-20-10-31-29-36-49-11 26-32 42-62 49Z" fill="#394b39"/>
+                        <path d="M104 120c8-5 16-5 24 0M137 120c8-5 16-5 24 0" fill="none" stroke="#394b39" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M130 119v18l8 3" fill="none" stroke="#b87e5a" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M116 151c9 9 23 9 32 0" fill="none" stroke="#9f5e4e" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M130 173c-28 0-49 8-62 25 15 16 38 22 62 22s47-6 62-22c-13-17-34-25-62-25Z" fill="#7f9a64"/>
+                        <path d="M130 176v43M102 186l28 17 28-17" fill="none" stroke="#e7edcf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="130" cy="205" r="5" fill="#e7edcf"/>
+                        <path d="M51 202c-13-8-24-22-28-38M209 202c13-8 24-22 28-38" fill="none" stroke="#527733" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M28 164c-14-3-20-12-22-24 14-1 24 5 28 18M236 164c14-3 20-12 22-24-14-1-24 5-28 18" fill="#91a85d"/>
+                    </svg>
+                </div>
+
                 <div class="quote-card">
                     <div class="quote-mark" aria-hidden="true">“</div>
                     <blockquote data-lumo-i18n="signupQuote">Learning at my own pace helped me believe I could do it.</blockquote>
@@ -131,7 +150,6 @@
                     <p id="success-copy"></p>
                     <a class="submit-button success-link" id="success-next-step" href="{{ url_for('human_development') }}?category=digital#find-support"><span data-lumo-i18n="signupRecommendedResources">Explore matching resources</span> <span
                             aria-hidden="true">→</span></a>
-                    <a class="secondary-link" href="{{ url_for('learn') }}"><span data-lumo-i18n="appStartLesson">Try a sample lesson</span></a>
                     <a class="secondary-link" href="{{ url_for('home') }}"><span data-lumo-i18n="exploreLumo">Explore Lumo</span> <span
                             aria-hidden="true">→</span></a>
                     <button class="reset-button" id="create-another" type="button" data-lumo-i18n="createAnother">Choose another path</button>

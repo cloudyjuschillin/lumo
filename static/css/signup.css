@@ -737,14 +737,6 @@ a {
         padding-inline: 16px;
     }
 
-    .form-top {
-        gap: 8px 10px;
-    }
-
-    .back-link {
-        font-size: 12px;
-    }
-
     .form-content h2 {
         font-size: 28px;
     }
@@ -766,25 +758,114 @@ a {
 }
 
 body {
-    background: linear-gradient(120deg, #e8f1d2, #f4f7dc 55%, #efffbd);
+    background:
+        radial-gradient(circle at 8% 18%, rgb(239 255 189 / 58%) 0 8%, transparent 9%),
+        linear-gradient(120deg, #e8f1d2, #f4f7dc 55%, #efffbd);
 }
 
 .story-panel {
-    background: linear-gradient(145deg, #405f2e, #527733 62%, #7b983f);
+    background:
+        radial-gradient(circle at 78% 24%, rgb(239 255 189 / 40%) 0 11%, transparent 12%),
+        radial-gradient(circle at 13% 76%, rgb(169 196 108 / 28%) 0 16%, transparent 17%),
+        linear-gradient(145deg, #405f2e, #527733 62%, #7b983f);
 }
 
 .story-panel::before {
-    background: #efffbd;
-    opacity: .3;
+    top: 12%;
+    right: -170px;
+    width: 350px;
+    height: 350px;
+    background:
+        radial-gradient(circle at 35% 35%, rgb(255 255 255 / 38%) 0 3%, transparent 4%),
+        #efffbd;
+    opacity: .22;
+    filter: blur(.2px);
 }
 
 .story-panel::after {
+    right: 7%;
+    bottom: -205px;
+    width: 330px;
+    height: 330px;
     background: #a9c46c;
-    opacity: .35;
+    opacity: .28;
+}
+
+.story-content {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.teacher-portrait {
+    position: relative;
+    width: min(100%, 250px);
+    height: 214px;
+    margin: 25px auto 0;
+    border-radius: 48% 52% 44% 56% / 54% 46% 54% 46%;
+    background:
+        linear-gradient(145deg, rgb(255 255 255 / 52%), transparent 58%),
+        #e8efcf;
+    box-shadow: 0 18px 40px rgb(41 54 31 / 18%);
+    isolation: isolate;
+}
+
+.teacher-portrait::before {
+    position: absolute;
+    right: -18px;
+    bottom: 18px;
+    width: 76px;
+    height: 76px;
+    border: 12px solid rgb(244 200 108 / 28%);
+    border-radius: 50%;
+    content: "";
+}
+
+.teacher-portrait svg {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 10px rgb(48 67 38 / 10%));
+}
+
+.portrait-sun {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgb(247 185 46 / 72%);
+}
+
+.portrait-leaf {
+    position: absolute;
+    z-index: 1;
+    width: 38px;
+    height: 82px;
+    border-radius: 100% 0 100% 0;
+    background: rgb(127 154 100 / 58%);
+    transform-origin: bottom;
+}
+
+.portrait-leaf-one {
+    bottom: 12px;
+    left: 8px;
+    transform: rotate(-36deg);
+}
+
+.portrait-leaf-two {
+    right: 5px;
+    bottom: 30px;
+    transform: rotate(48deg) scale(.78);
 }
 
 .form-panel {
-    background: linear-gradient(145deg, #fffef3, #f3f6df 55%, #e8f1d2);
+    background:
+        linear-gradient(145deg, rgb(255 254 243 / 96%), rgb(243 246 223 / 94%) 55%, #e8f1d2);
 }
 
 .progress {

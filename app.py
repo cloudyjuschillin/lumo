@@ -107,27 +107,33 @@ def log_chat(sid, user_text, reply_text):
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("human-development.html")
 
+@app.route("/human-development")
+def human_development():
+    return render_template("human-development.html")
 
-@app.route("/learn")
-def learn():
-    return render_template("learn.html")
+@app.route("/teacher-dashboard")
+def teacher_dashboard():
+    return render_template("teacher-dashboard.html")
 
+@app.route("/tutors")
+def tutors():
+    return render_template("tutors.html")
 
 @app.route("/signup")
 def signup():
     return render_template("signup.html")
 
 
-@app.route("/human-development")
-def human_development():
-    return render_template("human-development.html")
+@app.route("/index")
+def index():
+    return render_template("index.html")
 
 
 LEGACY_PAGES = {
     "index": "home",
-    "index2": "learn",
+    "index2": "home",
     "signup": "signup",
     "human-development": "human_development",
 }

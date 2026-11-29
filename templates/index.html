@@ -28,7 +28,6 @@
                 <a class="logo" href="#top" aria-label="Lumo home"><i aria-hidden="true">L</i>Lumo</a>
                 <ul id="primary-nav" data-nav-menu>
                     <li><a href="#courses" data-lumo-i18n="navCourses">Explore</a></li>
-                    <li><a href="{{ url_for('learn') }}" data-lumo-i18n="appNavLabel">Student app</a></li>
                     <li><a href="#opportunities" data-lumo-i18n="navFunding">Scholarships</a></li>
                     <li><a href="#workshops" data-lumo-i18n="navWorkshops">Workshops</a></li>
                     <li><a href="#teach" data-lumo-i18n="navTeach">Teach with Lumo</a></li>
@@ -69,7 +68,6 @@
                         workshops, and tools for educators—all in one welcoming place.</p>
                     <div class="hero-actions">
                         <a class="btn coral" href="#courses" data-lumo-i18n="exploreLearning">Explore learning</a>
-                        <a class="text-link hero-app-link" href="{{ url_for('learn') }}" data-lumo-i18n="appStartLesson">Try a sample lesson</a>
                         <a class="text-link" href="#opportunities"><span
                                 data-lumo-i18n="exploreOpportunities">Explore opportunities</span><span
                                 aria-hidden="true">↗</span></a>
@@ -133,7 +131,7 @@
                         <span class="section-kicker" data-lumo-i18n="coursesKicker">Choose your next step</span>
                         <h2 data-lumo-i18n="coursesTitle">Explore learning paths made for real life</h2>
                     </div>
-                    <a class="text-link" href="{{ url_for('human_development') }}#find-support"><span
+                    <a class="text-link" href="{{ url_for('index') }}#find-support"><span
                             data-lumo-i18n="viewAllResources">View all resources</span><span
                             aria-hidden="true">↗</span></a>
                 </div>
@@ -148,7 +146,7 @@
                                 confidence</span>
                             <h3 data-lumo-i18n="courseDigitalTitle">Everyday digital skills</h3>
                             <p data-lumo-i18n="courseDigitalDescription">Get comfortable with computers, online tools,
-                                and safer browsing.</p><a href="{{ url_for('human_development') }}?category=digital#find-support"><span
+                                and safer browsing.</p><a href="{{ url_for('index') }}?category=digital#find-support"><span
                                     data-lumo-i18n="courseExplore">Explore resources</span> <span
                                     aria-hidden="true">→</span></a>
                         </div>
@@ -161,7 +159,7 @@
                                 life</span>
                             <h3 data-lumo-i18n="courseLifeTitle">Reading and communication</h3>
                             <p data-lumo-i18n="courseLifeDescription">Practice useful skills for study, work, and
-                                everyday conversations.</p><a href="{{ url_for('human_development') }}?category=learning#find-support"><span
+                                everyday conversations.</p><a href="{{ url_for('index') }}?category=learning#find-support"><span
                                     data-lumo-i18n="courseExplore">Explore resources</span> <span
                                     aria-hidden="true">→</span></a>
                         </div>
@@ -174,7 +172,7 @@
                                 foundations</span>
                             <h3 data-lumo-i18n="courseMathTitle">Math for everyday choices</h3>
                             <p data-lumo-i18n="courseMathDescription">Strengthen number sense for budgeting, learning,
-                                and problem-solving.</p><a href="{{ url_for('human_development') }}?category=learning#find-support"><span
+                                and problem-solving.</p><a href="{{ url_for('index') }}?category=learning#find-support"><span
                                     data-lumo-i18n="courseExplore">Explore resources</span> <span
                                     aria-hidden="true">→</span></a>
                         </div>
@@ -293,7 +291,7 @@
                     <span class="section-kicker" data-lumo-i18n="instructorKicker">For educators and creators</span>
                     <h2 id="teach-title" data-lumo-i18n="instructorTitle">Shape a course learners can use anywhere</h2>
                     <p data-lumo-i18n="instructorDescription">Draft a course idea and preview how it could appear in a learning catalog. Lumo’s publishing, payments, and instructor payouts are not live yet.</p>
-                    <a class="text-link" href="{{ url_for('human_development') }}#tutors" data-lumo-i18n="meetMentors">Meet learning mentors ↗</a>
+                    <a class="text-link" href="{{ url_for('index') }}#tutors" data-lumo-i18n="meetMentors">Meet learning mentors ↗</a>
                 </div>
                 <form class="instructor-form" id="instructor-form">
                     <label>
@@ -332,7 +330,7 @@
             <div class="wrap">
                 <h2 data-lumo-i18n="closingTitle">Ready to explore what comes next?</h2>
                 <p data-lumo-i18n="closingDescription">Start with a learning resource, a funding opportunity, or a plan that fits your week.</p>
-                <a class="btn" href="{{ url_for('human_development') }}#find-support" data-lumo-i18n="browseResources">Browse learning resources</a>
+                <a class="btn" href="{{ url_for('index') }}#find-support" data-lumo-i18n="browseResources">Browse learning resources</a>
             </div>
         </section>
     </main>

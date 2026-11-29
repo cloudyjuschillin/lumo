@@ -1261,6 +1261,10 @@ function createTutorCard(tutor) {
 }
 
 function renderTutors() {
+    if (!tutorGrid || !reviewForm) {
+        return;
+    }
+
     const selectedTutor = reviewForm.elements.tutor.value;
     tutorGrid.replaceChildren(...tutorProfiles.map(createTutorCard));
     const tutorSelect = reviewForm.elements.tutor;
@@ -1415,37 +1419,39 @@ suggestForm.addEventListener("submit", (event) => {
     renderResources();
 });
 
-reviewForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const formData = new FormData(reviewForm);
-    const tutorId = String(formData.get("tutor") || "");
-    const rating = Number(formData.get("rating"));
-    const text = String(formData.get("review") || "").trim();
+if (reviewForm) {
+    reviewForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(reviewForm);
+        const tutorId = String(formData.get("tutor") || "");
+        const rating = Number(formData.get("rating"));
+        const text = String(formData.get("review") || "").trim();
 
-    if (!tutorProfiles.some((tutor) => tutor.id === tutorId) ||
-        !Number.isInteger(rating) || rating < 1 || rating > 5 || !text) {
-        reviewFeedback.textContent = translate("reviewInvalid");
-        return;
-    }
+        if (!tutorProfiles.some((tutor) => tutor.id === tutorId) ||
+            !Number.isInteger(rating) || rating < 1 || rating > 5 || !text) {
+            reviewFeedback.textContent = translate("reviewInvalid");
+            return;
+        }
 
-    const review = {
-        id: `review-${Date.now()}`,
-        tutorId,
-        rating,
-        name: String(formData.get("name") || "").trim(),
-        text
-    };
-    const updatedReviews = [...tutorReviews, review];
-    if (!writeLocalStorage(storageKeys.reviews, updatedReviews)) {
-        reviewFeedback.textContent = translate("storageError");
-        return;
-    }
+        const review = {
+            id: `review-${Date.now()}`,
+            tutorId,
+            rating,
+            name: String(formData.get("name") || "").trim(),
+            text
+        };
+        const updatedReviews = [...tutorReviews, review];
+        if (!writeLocalStorage(storageKeys.reviews, updatedReviews)) {
+            reviewFeedback.textContent = translate("storageError");
+            return;
+        }
 
-    tutorReviews = updatedReviews;
-    reviewForm.reset();
-    reviewFeedback.textContent = translate("reviewSaved");
-    renderTutors();
-});
+        tutorReviews = updatedReviews;
+        reviewForm.reset();
+        reviewFeedback.textContent = translate("reviewSaved");
+        renderTutors();
+    });
+}
 
 studyTaskForm.addEventListener("submit", (event) => {
     event.preventDefault();

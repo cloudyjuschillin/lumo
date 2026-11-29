@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block meta %}
+    <meta name="description" content="Explore Lumo's sample tutor and learning mentor profiles.">
+{% endblock %}
+
+{% block title %}
+    <title>Lumo | Find tutors</title>
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tutors.css') }}">
+{% endblock %}
+
+{% block content %}
+    <main class="tutor-directory">
+        <header class="directory-header">
+            <a class="directory-brand" href="{{ url_for('home') }}"><span aria-hidden="true">✦</span> Lumo</a>
+            <a class="directory-back" href="{{ url_for('home') }}">← Back to home</a>
+        </header>
+
+        <section class="directory-content" aria-labelledby="directory-title">
+            <div class="directory-intro">
+                <span class="directory-kicker">LEARN TOGETHER</span>
+                <h1 id="directory-title">Meet a learning mentor</h1>
+                <p>Explore example tutor profiles by subject, language, and region.</p>
+            </div>
+
+            <div class="directory-tools">
+                <label class="tutor-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="tutor-search" type="search" placeholder="Search subjects, languages, or skills"
+                        aria-label="Search tutor profiles">
+                </label>
+                <label class="subject-filter">
+                    <span class="sr-only">Filter by subject</span>
+                    <select id="subject-filter" aria-label="Filter by subject">
+                        <option value="all">All tutors</option>
+                        <option value="mathematics">Mathematics and physics</option>
+                        <option value="english">English and grammar</option>
+                        <option value="digital">Digital skills and web development</option>
+                        <option value="science">Chemistry and biology</option>
+                    </select>
+                </label>
+            </div>
+
+            <p class="sample-disclosure">These are sample profiles, not real or verified tutors. Session booking is not available in this prototype.</p>
+
+            <div class="tutor-grid" id="tutor-grid">
+                <article class="tutor-card" data-subject="mathematics" data-search="sayar u win naing matriculation physics mathematics specialist burmese english asia mandalay high school monastic school candidates formulas analogies">
+                    <span class="profile-avatar avatar-sage" aria-hidden="true">SUWN</span>
+                    <h2>Sayar U Win Naing</h2>
+                    <p class="tutor-focus">Matriculation Physics &amp; Mathematics Specialist</p>
+                    <p class="tutor-bio">15+ years mentoring high school and monastic school candidates to master Physics formulas and Advanced Mathematics using intuitive everyday analogies.</p>
+                    <dl class="tutor-details">
+                        <div><dt>Region</dt><dd>Asia (Mandalay)</dd></div>
+                        <div><dt>Languages</dt><dd>Burmese · English</dd></div>
+                    </dl>
+                </article>
+
+                <article class="tutor-card" data-subject="english" data-search="daw htet htet aung high school english grammar guide burmese english asia yangon community educator confidence essay composition reading comprehension distance learners">
+                    <span class="profile-avatar avatar-gold" aria-hidden="true">DHHA</span>
+                    <h2>Daw Htet Htet Aung</h2>
+                    <p class="tutor-focus">High School English &amp; Grammar Guide</p>
+                    <p class="tutor-bio">Community educator focused on building student confidence in English grammar, essay composition, and reading comprehension for distance learners.</p>
+                    <dl class="tutor-details">
+                        <div><dt>Region</dt><dd>Asia (Yangon)</dd></div>
+                        <div><dt>Languages</dt><dd>Burmese · English</dd></div>
+                    </dl>
+                </article>
+
+                <article class="tutor-card" data-subject="digital" data-search="ko sai naw kham applied digital skills web development mentor burmese shan english asia shan state volunteer tech educator mobile coding digital literacy rural community learning labs">
+                    <span class="profile-avatar avatar-blue" aria-hidden="true">KSNK</span>
+                    <h2>Ko Sai Naw Kham</h2>
+                    <p class="tutor-focus">Applied Digital Skills &amp; Web Development Mentor</p>
+                    <p class="tutor-bio">Volunteer tech educator conducting mobile coding and digital literacy workshops for youth across rural community learning labs.</p>
+                    <dl class="tutor-details">
+                        <div><dt>Region</dt><dd>Asia (Shan State)</dd></div>
+                        <div><dt>Languages</dt><dd>Burmese · Shan · English</dd></div>
+                    </dl>
+                </article>
+
+                <article class="tutor-card" data-subject="science" data-search="daw thinzar myint chemistry biology high school educator burmese english asia ayeyarwady organic chemistry cell biology safe low-cost home experiments">
+                    <span class="profile-avatar avatar-sage" aria-hidden="true">DTM</span>
+                    <h2>Daw Thinzar Myint</h2>
+                    <p class="tutor-focus">Chemistry &amp; Biology High School Educator</p>
+                    <p class="tutor-bio">Specializes in demystifying Organic Chemistry and Cell Biology through safe, low-cost home experiments without requiring expensive laboratory equipment.</p>
+                    <dl class="tutor-details">
+                        <div><dt>Region</dt><dd>Asia (Ayeyarwady)</dd></div>
+                        <div><dt>Languages</dt><dd>Burmese · English</dd></div>
+                    </dl>
+                </article>
+            </div>
+            <p class="no-tutors" id="no-tutors" role="status" hidden>No tutor profiles match your search.</p>
+        </section>
+
+        <footer class="directory-footer">
+            <span>© 2026 Lumo · Human-centered learning prototype</span>
+            <a href="{{ url_for('home') }}">Back to Lumo home</a>
+        </footer>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/tutors.js') }}"></script>
+{% endblock %}

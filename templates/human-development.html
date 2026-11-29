@@ -31,12 +31,11 @@
         <div class="wrap">
             <nav aria-label="Main navigation">
                 <a class="logo" href="#top" aria-label="Lumo home" data-i18n-aria="homeAria"><i
-                        aria-hidden="true">L</i>Lumo</a>
+                        aria-hidden="true"></i>Lumo</a>
                 <ul id="hd-nav" data-nav-menu>
                     <li><a href="#student-toolkit" data-i18n="studentTools">Study tools</a></li>
                     <li><a href="#find-support" data-i18n="findSupport">Find support</a></li>
-                    <li><a href="#tutors" data-i18n="findTutors">Find tutors</a></li>
-                    <li><a href="{{ url_for('learn') }}" data-i18n="learnerExperience">Learner experience</a></li>
+                    <li><a href="{{ url_for('tutors') }}" data-i18n="findTutors">Find tutors</a></li>
                     <li><a href="#approach" data-i18n="ourApproach">Our approach</a></li>
                     <li class="nav-mobile-cta"><a class="btn" href="{{ url_for('signup') }}" data-i18n="joinPilot">Join the pilot</a></li>
                 </ul>
@@ -322,58 +321,6 @@
             </div>
         </section>
 
-        <section class="tutor-section" id="tutors" aria-labelledby="tutors-title">
-            <div class="wrap">
-                <div class="tutor-intro">
-                    <span class="section-kicker" data-i18n="tutorKicker">Learn together</span>
-                    <h2 id="tutors-title" data-i18n="tutorTitle">Meet a learning mentor</h2>
-                    <p data-i18n="tutorDescription">Explore example tutor profiles by subject, language, and region.</p>
-                </div>
-                <p class="demo-notice" data-i18n="tutorDemoNotice">These are sample profiles, not real or verified
-                    tutors. Session booking is not available in this prototype.</p>
-                <div class="tutor-grid" id="tutor-grid"></div>
-
-                <div class="review-area">
-                    <div class="review-heading">
-                        <div>
-                            <span class="section-kicker" data-i18n="reviewKicker">Learner voices</span>
-                            <h3 data-i18n="reviewTitle">Share a tutor review</h3>
-                        </div>
-                        <p data-i18n="reviewPrivacy">Reviews are saved only in this browser and are not shared publicly.
-                        </p>
-                    </div>
-                    <form id="review-form" class="review-form">
-                        <label>
-                            <span data-i18n="reviewTutor">Tutor profile</span>
-                            <select name="tutor" required></select>
-                        </label>
-                        <label>
-                            <span data-i18n="reviewRating">Your rating</span>
-                            <select name="rating" required>
-                                <option value="" data-i18n="chooseRating">Choose a rating</option>
-                                <option value="5" data-i18n="ratingExcellent">5 — Excellent</option>
-                                <option value="4" data-i18n="ratingVeryGood">4 — Very good</option>
-                                <option value="3" data-i18n="ratingGood">3 — Good</option>
-                                <option value="2" data-i18n="ratingNeedsWork">2 — Needs improvement</option>
-                                <option value="1" data-i18n="ratingPoor">1 — Poor</option>
-                            </select>
-                        </label>
-                        <label>
-                            <span data-i18n="reviewName">Display name (optional)</span>
-                            <input name="name" type="text" maxlength="40" autocomplete="nickname">
-                        </label>
-                        <label class="review-message">
-                            <span data-i18n="reviewMessage">Your review</span>
-                            <textarea name="review" rows="3" maxlength="500" required></textarea>
-                        </label>
-                        <button class="btn" type="submit" data-i18n="submitReview">Save review</button>
-                        <p class="review-feedback" id="review-feedback" role="status" aria-live="polite"></p>
-                    </form>
-                    <div class="review-list" id="review-list" aria-live="polite"></div>
-                </div>
-            </div>
-        </section>
-
         <section id="impact">
             <div class="wrap">
                 <div class="center">
@@ -439,7 +386,6 @@
                         <div><b data-i18n="beliefTitle">Our belief</b><span data-i18n="beliefDescription">Every person
                                 deserves the chance and support to grow.</span></div>
                     </div>
-                    <a class="btn coral" href="{{ url_for('learn') }}" data-i18n="learnerExperience">See the learner experience</a>
                 </div>
             </div>
         </section>
