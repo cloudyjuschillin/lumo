@@ -15,7 +15,7 @@
 .next/
 .venv/
 .vscode/
-Thumbs.db
+*.db
 __pycache__/
 build/
 dist/
