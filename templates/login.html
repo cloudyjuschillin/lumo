@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block meta %}
+    <meta name="theme-color" content="#527733">
+{% endblock %}
+
+{% block title %}
+    <title>Log in | Lumo</title>
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <script src="{{ url_for('static', filename='js/login.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+    <main class="signup-shell">
+        <aside class="story-panel">
+            <a class="brand" href="{{ url_for('home') }}" aria-label="Lumo home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>Lumo</span>
+            </a>
+
+            <div class="story-content">
+                <p class="eyebrow">Welcome back</p>
+                <h1>Pick up right where you left off.</h1>
+                <p class="story-copy">Log in to view your saved learning profile, switch your focus area, and jump into matched resources.</p>
+
+                <div class="quote-card">
+                    <div class="quote-mark" aria-hidden="true">“</div>
+                    <blockquote>Small, steady steps each week build lasting confidence.</blockquote>
+                    <div class="quote-person">
+                        <span class="avatar" aria-hidden="true">L</span>
+                        <span><strong>Lumo Community</strong><small>Learning together</small></span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="panel-note"><span aria-hidden="true">✦</span> <span>Free to join. Made for everyone.</span></p>
+        </aside>
+
+        <section class="form-panel" aria-labelledby="login-title">
+            <div class="form-top">
+                <a class="mobile-brand" href="{{ url_for('home') }}">
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    <span>Lumo</span>
+                </a>
+                <a class="back-link" href="{{ url_for('home') }}"><span aria-hidden="true">←</span> <span>Back to home</span></a>
+            </div>
+
+            <div class="form-content">
+                <p class="step-label">YOUR LUMO ACCOUNT</p>
+                <h2 id="login-title">Log in</h2>
+                <p class="intro">Enter the email and password you used when creating your Lumo profile.</p>
+
+                <form id="login-form" method="post" action="{{ url_for('login') }}">
+                    <div class="field">
+                        <label for="login-email">Email address</label>
+                        <input id="login-email" name="email" type="email" autocomplete="email" placeholder="e.g. alex@example.com" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="login-password">Password</label>
+                        <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+                    </div>
+
+                    <button class="submit-button" id="login-submit" type="submit">
+                        <span>Log in</span><span aria-hidden="true">→</span>
+                    </button>
+                    <p class="form-feedback" id="login-feedback" role="status" aria-live="polite" {% if not error %}hidden{% endif %}>{{ error or "" }}</p>
+                    <p class="secure-note">New to Lumo? <a href="{{ url_for('signup') }}">Create an account</a></p>
+                </form>
+            </div>
+            <p class="form-footer">© 2026 Lumo · Learning for everyone</p>
+        </section>
+    </main>
+{% endblock %}

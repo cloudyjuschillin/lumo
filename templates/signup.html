@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block meta %}
+    <meta name="theme-color" content="#19233f">
+{% endblock %}
+
+{% block title %}
+    <title data-lumo-i18n="signupPageTitle">Create your learning profile | Lumo</title>
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <script src="{{ url_for('static', filename='js/signup.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+    <main class="signup-shell">
+        <aside class="story-panel">
+            <a class="brand" href="{{ url_for('home') }}" aria-label="Lumo home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>Lumo</span>
+            </a>
+
+            <div class="story-content">
+                <p class="eyebrow" data-lumo-i18n="signupEyebrow">A brighter way to learn</p>
+                <h1 data-lumo-i18n="signupStoryTitle">Find a learning path that fits you.</h1>
+                <p class="story-copy" data-lumo-i18n="signupStoryDescription">Choose what you want to explore and Lumo will point you to a useful next step.</p>
+
+                <div class="quote-card">
+                    <div class="quote-mark" aria-hidden="true">“</div>
+                    <blockquote data-lumo-i18n="signupQuote">Learning at my own pace helped me believe I could do it.</blockquote>
+                    <div class="quote-person">
+                        <span class="avatar" aria-hidden="true">M</span>
+                        <span><strong data-lumo-i18n="signupSamplePerson">Sample learner</strong><small
+                                data-lumo-i18n="signupQuoteLabel">Illustrative learner perspective</small></span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="panel-note"><span aria-hidden="true">✦</span> <span data-lumo-i18n="freeToJoin">Free to join. Made for everyone.</span></p>
+        </aside>
+
+        <section class="form-panel" aria-labelledby="signup-title">
+            <div class="form-top">
+                <a class="mobile-brand" href="{{ url_for('home') }}">
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    <span>Lumo</span>
+                </a>
+                <label class="language-picker">
+                    <span class="sr-only" data-lumo-i18n="chooseLanguage">Choose language</span>
+                    <select id="language-picker" aria-label="Choose language" data-lumo-aria="chooseLanguage">
+                        <option value="en">English</option><option value="my">မြန်မာ</option>
+                        <option value="es">Español</option><option value="fr">Français</option>
+                        <option value="ar">العربية</option><option value="hi">हिन्दी</option>
+                    </select>
+                </label>
+                <a class="back-link" href="{{ url_for('home') }}"><span aria-hidden="true">←</span> <span data-lumo-i18n="backHome">Back to home</span></a>
+            </div>
+
+            <div class="form-content">
+                <div class="progress" aria-label="Step 1 of 1" data-lumo-aria="signupProgressLabel">
+                    <span class="progress-fill"></span>
+                </div>
+                <p class="step-label" data-lumo-i18n="signupStep">YOUR LEARNING PATH STARTS HERE</p>
+                <h2 id="signup-title" data-lumo-i18n="signupTitle">Create your learning profile</h2>
+                <p class="intro" data-lumo-i18n="signupIntro">Choose a role and an interest to create your Lumo profile and get a suggested next step.</p>
+
+                <form id="signup-form" method="post" action="{{ url_for('signup') }}">
+                    <fieldset class="role-field">
+                        <legend data-lumo-i18n="signupRoleLegend">I’m joining as a...</legend>
+                        <div class="role-options">
+                            <label class="role-card">
+                                <input type="radio" name="role" value="Learner" checked>
+                                <span class="role-card-content">
+                                    <span class="role-icon learner-icon" aria-hidden="true">✦</span>
+                                    <span class="role-copy"><strong data-lumo-i18n="learnerRole">Learner</strong><small data-lumo-i18n="learnerRoleDescription">Grow at my
+                                            pace</small></span>
+                                    <span class="radio-indicator" aria-hidden="true"></span>
+                                </span>
+                            </label>
+                            <label class="role-card">
+                                <input type="radio" name="role" value="Teacher">
+                                <span class="role-card-content">
+                                    <span class="role-icon teacher-icon" aria-hidden="true">↗</span>
+                                    <span class="role-copy"><strong data-lumo-i18n="teacherRole">Teacher</strong><small data-lumo-i18n="teacherRoleDescription">Guide a
+                                            classroom</small></span>
+                                    <span class="radio-indicator" aria-hidden="true"></span>
+                                </span>
+                            </label>
+                            <label class="role-card">
+                                <input type="radio" name="role" value="Mentor">
+                                <span class="role-card-content">
+                                    <span class="role-icon mentor-icon" aria-hidden="true">♡</span>
+                                    <span class="role-copy"><strong data-lumo-i18n="mentorRole">Mentor</strong><small data-lumo-i18n="mentorRoleDescription">Support a
+                                            learner</small></span>
+                                    <span class="radio-indicator" aria-hidden="true"></span>
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="field">
+                        <label for="full-name" data-lumo-i18n="yourName">Your name</label>
+                        <input id="full-name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Morgan"
+                            data-lumo-placeholder="namePlaceholder"
+                            required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email" data-lumo-i18n="yourEmail">Email address</label>
+                        <input id="email" name="email" type="email" autocomplete="email" placeholder="e.g. alex@example.com"
+                            data-lumo-placeholder="emailPlaceholder"
+                            required>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="profile-interest" data-lumo-i18n="profileInterestLabel">What would you like to explore?</label>
+                        <select id="profile-interest" name="interest">
+                            <option value="digital" data-lumo-i18n="profileGoalDigital">Digital skills</option>
+                            <option value="learning" data-lumo-i18n="profileGoalLearning">School and learning</option>
+                            <option value="educators" data-lumo-i18n="profileGoalEducators">Teaching resources</option>
+                            <option value="wellbeing" data-lumo-i18n="profileGoalWellbeing">Health and wellbeing</option>
+                        </select>
+                    </div>
+
+                    <button class="submit-button" id="signup-submit" type="submit">
+                        <span data-lumo-i18n="createAccount">Create profile</span><span aria-hidden="true">→</span>
+                    </button>
+                    <p class="form-feedback" id="profile-feedback" role="status" aria-live="polite" {% if not error %}hidden{% endif %}>{{ error or "" }}</p>
+                    <p class="secure-note"><span aria-hidden="true">✳</span> <span data-lumo-i18n="secureNote">Your profile is saved so Lumo can personalize your next steps.</span>
+                    </p>
+                    <p class="secure-note">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+                </form>
+
+                <section class="success-panel" id="signup-success" tabindex="-1" aria-live="polite" hidden>
+                    <div class="success-icon" aria-hidden="true">✓</div>
+                    <p class="step-label" data-lumo-i18n="signupSuccessStep">YOUR NEXT STEP</p>
+                    <h2 data-lumo-i18n="signupWelcome">Here is a place to begin.</h2>
+                    <p id="success-copy"></p>
+                    <a class="submit-button success-link" id="success-next-step" href="{{ url_for('home') }}?category=digital#find-support"><span data-lumo-i18n="signupRecommendedResources">Explore matching resources</span> <span
+                            aria-hidden="true">→</span></a>
+                    <a class="secondary-link" href="{{ url_for('account') }}">Go to my account</a>
+                    <a class="secondary-link" href="{{ url_for('learn') }}"><span data-lumo-i18n="appStartLesson">Try a sample lesson</span></a>
+                    <a class="secondary-link" href="{{ url_for('home') }}"><span data-lumo-i18n="exploreLumo">Explore Lumo</span> <span
+                            aria-hidden="true">→</span></a>
+                    <button class="reset-button" id="create-another" type="button" data-lumo-i18n="createAnother">Choose another path</button>
+                </section>
+            </div>
+            <p class="form-footer" data-lumo-i18n="signupFooter">© 2026 Lumo · Learning for everyone</p>
+        </section>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/lumo-language.js') }}"></script>
+{% endblock %}
