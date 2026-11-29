@@ -15,8 +15,11 @@
 .next/
 .venv/
 .vscode/
+.gemini/
+.impeccable/
 *.db
 __pycache__/
+_temp_old/
 build/
 dist/
 node_modules/
