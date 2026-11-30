@@ -5,6 +5,8 @@ const successCopy = document.querySelector("#success-copy");
 const profileFeedback = document.querySelector("#profile-feedback");
 const nextStepLink = document.querySelector("#success-next-step");
 const createAnotherButton = document.querySelector("#create-another");
+const passwordInput = document.querySelector("#password");
+const passwordToggle = document.querySelector("[data-password-toggle]");
 let submittedName = "";
 let submittedRoleKey = "learnerRole";
 let submittedRoleFallback = "learner";
@@ -13,6 +15,26 @@ function translate(key, fallback, values) {
     return typeof window.lumoTranslate === "function"
         ? window.lumoTranslate(key, values)
         : fallback;
+}
+
+function syncPasswordToggle() {
+    if (!passwordInput || !passwordToggle) {
+        return;
+    }
+    const isVisible = passwordInput.type === "text";
+    const label = isVisible
+        ? translate("hidePassword", "Hide password")
+        : translate("showPassword", "Show password");
+    passwordToggle.setAttribute("aria-pressed", String(isVisible));
+    passwordToggle.setAttribute("aria-label", label);
+}
+
+if (passwordInput && passwordToggle) {
+    syncPasswordToggle();
+    passwordToggle.addEventListener("click", () => {
+        passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+        syncPasswordToggle();
+    });
 }
 
 function renderSuccess() {
@@ -79,6 +101,10 @@ signupForm.addEventListener("submit", async (event) => {
 
 createAnotherButton.addEventListener("click", () => {
     signupForm.reset();
+    if (passwordInput) {
+        passwordInput.type = "password";
+        syncPasswordToggle();
+    }
     profileFeedback.textContent = "";
     profileFeedback.hidden = true;
     successPanel.hidden = true;
@@ -87,6 +113,7 @@ createAnotherButton.addEventListener("click", () => {
 });
 
 window.addEventListener("lumo-language-change", () => {
+    syncPasswordToggle();
     if (!successPanel.hidden) {
         renderSuccess();
     }

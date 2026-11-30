@@ -1,6 +1,17 @@
 const loginForm = document.querySelector("#login-form");
 const loginSubmit = document.querySelector("#login-submit");
 const loginFeedback = document.querySelector("#login-feedback");
+const passwordInput = document.querySelector("#login-password");
+const passwordToggle = document.querySelector("[data-password-toggle]");
+
+if (passwordInput && passwordToggle) {
+    passwordToggle.addEventListener("click", () => {
+        const show = passwordInput.type === "password";
+        passwordInput.type = show ? "text" : "password";
+        passwordToggle.setAttribute("aria-pressed", String(show));
+        passwordToggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+}
 
 if (loginForm) {
     loginForm.addEventListener("submit", async (event) => {
