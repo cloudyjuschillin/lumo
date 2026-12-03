@@ -92,13 +92,28 @@ def friendly_error(e):
 
 @app.route("/")
 def home():
-    return render_template("human-development.html")
+    return render_template(
+        "human-development.html",
+        tutor_contact_email=os.getenv("LUMO_TUTOR_CONTACT_EMAIL", "").strip(),
+    )
 
+@app.route("/human-development")
+def human_development():
+    return render_template(
+        "human-development.html",
+        tutor_contact_email=os.getenv("LUMO_TUTOR_CONTACT_EMAIL", "").strip(),
+    )
 
-@app.route("/learn")
-def learn():
-    return render_template("learn.html")
+@app.route("/teacher-dashboard")
+def teacher_dashboard():
+    return render_template("teacher-dashboard.html")
 
+@app.route("/tutors")
+def tutors():
+    return render_template(
+        "tutors.html",
+        tutor_contact_email=os.getenv("LUMO_TUTOR_CONTACT_EMAIL", "").strip(),
+    )
 
 DB_PATH = os.getenv("SIGNUP_DB_PATH") or os.path.join(app.root_path, "lumo.db")
 VALID_ROLES = {"Learner", "Teacher", "Mentor"}
@@ -320,7 +335,7 @@ def index():
 
 LEGACY_PAGES = {
     "index": "home",
-    "index2": "learn",
+    "index2": "home",
     "signup": "signup",
     "human-development": "home",
 }

@@ -73,6 +73,13 @@ html[dir="rtl"] #chat-panel.open {
   font-weight: 600;
 }
 
+#chat-panel .chat-intro {
+  margin: 0;
+  padding: 10px 15px 0;
+  color: #596781;
+  font-size: 13px;
+}
+
 #chat-panel #chat-close {
   display: inline-grid;
   place-items: center;

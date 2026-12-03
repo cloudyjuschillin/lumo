@@ -844,6 +844,19 @@ section {
     color: #c3ccda;
 }
 
+.test-prep {
+    background: #fff;
+}
+
+.test-prep .opportunity-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.test-prep .opportunity-links {
+    margin-top: auto;
+    padding-top: 18px;
+}
 .opportunities {
     background: var(--mist);
 }
@@ -891,6 +904,13 @@ section {
 .opportunity-card>p:not(.course-tag),
 .workshop-card>p:not(.course-tag) {
     color: var(--muted);
+}
+
+.resource-check-note {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
 }
 
 .opportunity-links {

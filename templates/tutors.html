@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block meta %}
+<meta name="description" content="Browse Lumo's sample tutor profiles by subject, language, and region.">
+{% endblock %}
+
+{% block title %}
+<title data-lumo-i18n="directoryPageTitle">Lumo | Find tutors</title>
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tutors.css') }}">
+{% endblock %}
+
+{% block content %}
+<a class="skip-link" href="#main" data-lumo-i18n="directorySkip">Skip to main content</a>
+<main class="tutor-directory" id="main">
+    <header class="directory-header">
+        <a class="directory-brand" href="{{ url_for('home') }}"><span aria-hidden="true">✦</span> Lumo</a>
+        <div class="directory-header-actions">
+            <label class="language-picker">
+                <span class="sr-only" data-lumo-i18n="chooseLanguage">Choose language</span>
+                <select id="language-picker" aria-label="Choose language" data-lumo-aria="chooseLanguage">
+                    <option value="en">English</option>
+                    <option value="my">မြန်မာ</option>
+                </select>
+            </label>
+            <a class="directory-back" href="{{ url_for('home') }}" data-lumo-i18n="directoryBack">← Back to home</a>
+        </div>
+    </header>
+
+    <section class="directory-content" aria-labelledby="directory-title">
+        <div class="directory-intro">
+            <span class="directory-kicker" data-lumo-i18n="directoryKicker">LEARN TOGETHER</span>
+            <h1 id="directory-title" data-lumo-i18n="directoryTitle">Browse tutor profiles by subject</h1>
+            <p data-lumo-i18n="directoryDescription">Explore example tutor profiles by subject, language, and region.
+            </p>
+        </div>
+
+        <div class="directory-tools">
+            <label class="tutor-search">
+                <span aria-hidden="true">⌕</span>
+                <input id="tutor-search" type="search" placeholder="Search subjects, languages, or skills"
+                    aria-label="Search tutor profiles" data-lumo-placeholder="directorySearchPlaceholder"
+                    data-lumo-aria="directorySearchLabel">
+            </label>
+            <label class="subject-filter">
+                <span class="sr-only" data-lumo-i18n="directoryFilterLabel">Filter by subject</span>
+                <select id="subject-filter" aria-label="Filter by subject" data-lumo-aria="directoryFilterLabel">
+                    <option value="all" data-lumo-i18n="directoryFilterAll">All tutors</option>
+                    <option value="mathematics" data-lumo-i18n="directoryFilterMath">Mathematics and physics</option>
+                    <option value="english" data-lumo-i18n="directoryFilterEnglish">English and grammar</option>
+                    <option value="digital" data-lumo-i18n="directoryFilterDigital">Digital skills and web development
+                    </option>
+                    <option value="science" data-lumo-i18n="directoryFilterScience">Chemistry and biology</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="tutor-grid" id="tutor-grid">
+            <article class="tutor-card" data-subject="mathematics" data-reviewable="false" data-rating-count="0"
+                data-topics="Physics|Advanced Mathematics|Formula mastery|Everyday analogies"
+                data-topics-my="ရူပဗေဒ|အဆင့်မြင့်သင်္ချာ|ဖော်မြူလာကျွမ်းကျင်မှု|နေ့စဉ်ဘဝဥပမာများ"
+                data-search="sayar u win naing matriculation physics mathematics specialist burmese english asia mandalay high school monastic school candidates formulas analogies"
+                data-search-my="ဦးဝင်းနိုင် သင်္ချာ ရူပဗေဒ မန္တလေး အင်္ဂလိပ် မြန်မာ">
+                <span class="profile-avatar avatar-sage" aria-hidden="true">SUWN</span>
+                <span class="profile-status-badge" data-lumo-i18n="sampleProfileBadge">DEMO EXAMPLE · NOT A REAL TUTOR</span>
+                <h2>Sayar U Win Naing</h2>
+                <div class="tutor-rating-summary"><span class="tutor-stars" aria-hidden="true">☆☆☆☆☆</span><span data-lumo-i18n="ratingNoReviews">No learner ratings yet</span></div>
+                <p class="tutor-focus" data-lumo-i18n="profileMathFocus">Matriculation Physics &amp; Mathematics
+                    Specialist</p>
+                <p class="tutor-bio" data-lumo-i18n="profileMathBio">15+ years mentoring high school and monastic school
+                    candidates to master Physics
+                    formulas and Advanced Mathematics using intuitive everyday analogies.</p>
+                <dl class="tutor-details">
+                    <div>
+                        <dt data-lumo-i18n="directoryRegion">Region</dt>
+                        <dd data-lumo-i18n="profileMandalay">Asia (Mandalay)</dd>
+                    </div>
+                    <div>
+                        <dt data-lumo-i18n="directoryLanguages">Languages</dt>
+                        <dd data-lumo-i18n="profileLanguagesMyEn">Burmese · English</dd>
+                    </div>
+                </dl>
+                <button class="profile-open" type="button"><span data-lumo-i18n="directoryViewProfile">View
+                        profile</span> <span aria-hidden="true">↗</span></button>
+                <button class="profile-review-open" type="button" data-lumo-i18n="directoryRateReview">Rate or review</button>
+            </article>
+
+            <article class="tutor-card" data-subject="english" data-reviewable="false" data-rating-count="0"
+                data-topics="English grammar|Essay composition|Reading comprehension|Learner confidence"
+                data-topics-my="အင်္ဂလိပ်သဒ္ဒါ|စာစီစာကုံးရေးသားခြင်း|ဖတ်ရှုနားလည်မှု|သင်ယူသူယုံကြည်မှု"
+                data-search="daw htet htet aung high school english grammar guide burmese english asia yangon community educator confidence essay composition reading comprehension distance learners"
+                data-search-my="ဒေါ်ထက်ထက်အောင် အင်္ဂလိပ် သဒ္ဒါ စာစီစာကုံး ရန်ကုန်">
+                <span class="profile-avatar avatar-gold" aria-hidden="true">DHHA</span>
+                <span class="profile-status-badge" data-lumo-i18n="sampleProfileBadge">DEMO EXAMPLE · NOT A REAL TUTOR</span>
+                <h2>Daw Htet Htet Aung</h2>
+                <div class="tutor-rating-summary"><span class="tutor-stars" aria-hidden="true">☆☆☆☆☆</span><span data-lumo-i18n="ratingNoReviews">No learner ratings yet</span></div>
+                <p class="tutor-focus" data-lumo-i18n="profileEnglishFocus">High School English &amp; Grammar Guide</p>
+                <p class="tutor-bio" data-lumo-i18n="profileEnglishBio">Community educator focused on building student
+                    confidence in English grammar, essay
+                    composition, and reading comprehension for distance learners.</p>
+                <dl class="tutor-details">
+                    <div>
+                        <dt data-lumo-i18n="directoryRegion">Region</dt>
+                        <dd data-lumo-i18n="profileYangon">Asia (Yangon)</dd>
+                    </div>
+                    <div>
+                        <dt data-lumo-i18n="directoryLanguages">Languages</dt>
+                        <dd data-lumo-i18n="profileLanguagesMyEn">Burmese · English</dd>
+                    </div>
+                </dl>
+                <button class="profile-open" type="button"><span data-lumo-i18n="directoryViewProfile">View
+                        profile</span> <span aria-hidden="true">↗</span></button>
+                <button class="profile-review-open" type="button" data-lumo-i18n="directoryRateReview">Rate or review</button>
+            </article>
+
+            <article class="tutor-card" data-subject="digital" data-reviewable="false" data-rating-count="0"
+                data-topics="Web development|Mobile coding|Digital literacy|Community workshops"
+                data-topics-my="ဝဘ်ဖွံ့ဖြိုးရေး|မိုဘိုင်းကုဒ်ရေးသားခြင်း|ဒစ်ဂျစ်တယ်အသိပညာ|လူမှုအသိုင်းအဝိုင်း သင်တန်းများ"
+                data-search="ko sai naw kham applied digital skills web development mentor burmese shan english asia shan state volunteer tech educator mobile coding digital literacy rural community learning labs"
+                data-search-my="ကိုစိုင်းနော်ခမ်း ဒစ်ဂျစ်တယ် ကျွမ်းကျင်မှု ဝဘ် ဖွံ့ဖြိုးရေး ရှမ်းပြည်">
+                <span class="profile-avatar avatar-blue" aria-hidden="true">KSNK</span>
+                <span class="profile-status-badge" data-lumo-i18n="sampleProfileBadge">DEMO EXAMPLE · NOT A REAL TUTOR</span>
+                <h2>Ko Sai Naw Kham</h2>
+                <div class="tutor-rating-summary"><span class="tutor-stars" aria-hidden="true">☆☆☆☆☆</span><span data-lumo-i18n="ratingNoReviews">No learner ratings yet</span></div>
+                <p class="tutor-focus" data-lumo-i18n="profileDigitalFocus">Applied Digital Skills &amp; Web Development
+                    Mentor</p>
+                <p class="tutor-bio" data-lumo-i18n="profileDigitalBio">Volunteer tech educator conducting mobile coding
+                    and digital literacy workshops for
+                    youth across rural community learning labs.</p>
+                <dl class="tutor-details">
+                    <div>
+                        <dt data-lumo-i18n="directoryRegion">Region</dt>
+                        <dd data-lumo-i18n="profileShan">Asia (Shan State)</dd>
+                    </div>
+                    <div>
+                        <dt data-lumo-i18n="directoryLanguages">Languages</dt>
+                        <dd data-lumo-i18n="profileLanguagesMyShanEn">Burmese · Shan · English</dd>
+                    </div>
+                </dl>
+                <button class="profile-open" type="button"><span data-lumo-i18n="directoryViewProfile">View
+                        profile</span> <span aria-hidden="true">↗</span></button>
+                <button class="profile-review-open" type="button" data-lumo-i18n="directoryRateReview">Rate or review</button>
+            </article>
+
+            <article class="tutor-card" data-subject="science" data-reviewable="false" data-rating-count="0"
+                data-topics="Organic chemistry|Cell biology|Home experiments|Hands-on learning"
+                data-topics-my="အော်ဂဲနစ်ဓာတုဗေဒ|ဆဲလ်ဇီဝဗေဒ|အိမ်တွင်းစမ်းသပ်မှုများ|လက်တွေ့သင်ယူမှု"
+                data-search="daw thinzar myint chemistry biology high school educator burmese english asia ayeyarwady organic chemistry cell biology safe low-cost home experiments"
+                data-search-my="ဒေါ်သင်းဇာမြင့် ဓာတုဗေဒ ဇီဝဗေဒ ဧရာဝတီ">
+                <span class="profile-avatar avatar-sage" aria-hidden="true">DTM</span>
+                <span class="profile-status-badge" data-lumo-i18n="sampleProfileBadge">DEMO EXAMPLE · NOT A REAL TUTOR</span>
+                <h2>Daw Thinzar Myint</h2>
+                <div class="tutor-rating-summary"><span class="tutor-stars" aria-hidden="true">☆☆☆☆☆</span><span data-lumo-i18n="ratingNoReviews">No learner ratings yet</span></div>
+                <p class="tutor-focus" data-lumo-i18n="profileScienceFocus">Chemistry &amp; Biology High School Educator
+                </p>
+                <p class="tutor-bio" data-lumo-i18n="profileScienceBio">Specializes in demystifying Organic Chemistry
+                    and Cell Biology through safe,
+                    low-cost home experiments without requiring expensive laboratory equipment.</p>
+                <dl class="tutor-details">
+                    <div>
+                        <dt data-lumo-i18n="directoryRegion">Region</dt>
+                        <dd data-lumo-i18n="profileAyeyarwady">Asia (Ayeyarwady)</dd>
+                    </div>
+                    <div>
+                        <dt data-lumo-i18n="directoryLanguages">Languages</dt>
+                        <dd data-lumo-i18n="profileLanguagesMyEn">Burmese · English</dd>
+                    </div>
+                </dl>
+                <button class="profile-open" type="button"><span data-lumo-i18n="directoryViewProfile">View
+                        profile</span> <span aria-hidden="true">↗</span></button>
+                <button class="profile-review-open" type="button" data-lumo-i18n="directoryRateReview">Rate or review</button>
+            </article>
+        </div>
+        <p class="no-tutors" id="no-tutors" role="status" data-lumo-i18n="directoryNoResults" hidden>No tutor profiles
+            match your search.</p>
+
+        <section class="tutor-contact-panel" aria-labelledby="tutor-contact-title">
+            <h2 id="tutor-contact-title" data-lumo-i18n="connectionTitle">Ask Lumo about tutor support</h2>
+            <p data-lumo-i18n="connectionDescription">These profiles are made for this demo and do not represent confirmed tutor records. They cannot be booked. With a parent or guardian, ask Lumo about a subject. Lumo can make a referral only after a real tutor has been checked and is available.</p>
+            {% if tutor_contact_email %}
+            <a class="tutor-contact-action" href="mailto:{{ tutor_contact_email }}"
+                data-contact-email="{{ tutor_contact_email }}">
+                <span data-lumo-i18n="connectionAction">Ask a parent/guardian to email Lumo</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+            {% else %}
+            <p class="tutor-contact-unavailable" data-lumo-i18n="connectionNoEmail">The public Lumo contact email has
+                not been set, so requests cannot be sent yet.</p>
+            {% endif %}
+            <p class="tutor-contact-note" data-lumo-i18n="connectionPrivacy">This site does not store request details. A
+                parent or guardian should send the email and share only learning needs; do not include the student’s
+                phone number or home address.</p>
+        </section>
+    </section>
+
+    <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="poster-name">
+        <article class="profile-poster">
+            <button class="profile-close" type="button" aria-label="Close profile"
+                data-lumo-aria="directoryCloseProfile">×</button>
+            <header class="poster-hero">
+                <div class="poster-copy">
+                    <span class="poster-kicker" data-lumo-i18n="profilePosterKicker">LEARN TOGETHER · LUMO MENTOR</span>
+                    <h2 id="poster-name"></h2>
+                    <p class="poster-focus" id="poster-focus"></p>
+                    <p class="poster-bio" id="poster-bio"></p>
+                </div>
+                <div class="poster-portrait" role="img" aria-label="Mentor profile illustration"
+                    data-lumo-aria="profileIllustration">
+                    <span class="poster-avatar" id="poster-avatar" aria-hidden="true"></span>
+                    <span class="portrait-caption" data-lumo-i18n="profilePosterCaption">YOUR LEARNING MENTOR</span>
+                </div>
+            </header>
+            <div class="poster-content">
+                <section class="poster-section" aria-labelledby="poster-topics-title">
+                    <h3 id="poster-topics-title" data-lumo-i18n="profileTopicsTitle">What we can explore</h3>
+                    <ul class="poster-topics" id="poster-topics"></ul>
+                </section>
+                <section class="poster-section poster-details" aria-labelledby="poster-details-title">
+                    <h3 id="poster-details-title" data-lumo-i18n="profileAboutTitle">A little about me</h3>
+                    <dl>
+                        <div>
+                            <dt data-lumo-i18n="directoryRegion">Region</dt>
+                            <dd id="poster-region"></dd>
+                        </div>
+                        <div>
+                            <dt data-lumo-i18n="directoryLanguages">Languages</dt>
+                            <dd id="poster-languages"></dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+            <section class="poster-review" aria-labelledby="poster-review-title">
+                <h3 id="poster-review-title" data-lumo-i18n="reviewTitle">Share a tutor review</h3>
+                <div class="tutor-rating-summary poster-rating-summary"><span class="tutor-stars" id="poster-rating-stars" aria-hidden="true">☆☆☆☆☆</span><span id="poster-rating-label" data-lumo-i18n="ratingNoReviews">No learner ratings yet</span></div>
+                <p class="review-availability" id="review-availability" role="status" data-lumo-i18n="reviewDemoNotice">These are demo profiles. You can try the form as prototype feedback, but it will not count as a tutor rating or appear publicly.</p>
+                <form class="tutor-review-form" id="tutor-review-form" data-contact-email="{{ tutor_contact_email }}" hidden>
+                    <fieldset class="star-choice">
+                        <legend data-lumo-i18n="reviewRateLabel">Your star rating</legend>
+                        <div class="star-choice-options">
+                            {% for rating in range(1, 6) %}
+                            <input class="sr-only" id="review-rating-{{ rating }}" name="rating" type="radio" value="{{ rating }}" required>
+                            <label for="review-rating-{{ rating }}"><span aria-hidden="true">☆</span><span class="sr-only" data-lumo-i18n="ratingStar{{ rating }}">{{ rating }} star{% if rating > 1 %}s{% endif %}</span></label>
+                            {% endfor %}
+                        </div>
+                    </fieldset>
+                    <label class="review-text-label" for="tutor-review-text" data-lumo-i18n="reviewTextLabel">What was your learning experience?</label>
+                    <textarea id="tutor-review-text" name="review" maxlength="600" required data-lumo-placeholder="reviewPlaceholder" placeholder="Share specific, respectful feedback (up to 600 characters)."></textarea>
+                    <p class="review-privacy-note" data-lumo-i18n="reviewPrivacy">Only review a real tutor you have learned with. Ask a parent or guardian to send it to Lumo. Leave out personal details. Lumo checks reviews before anything is shown publicly.</p>
+                    <button class="review-submit" type="submit" data-lumo-i18n="reviewDemoSend">Ask a parent or guardian to send demo feedback</button>
+                    <p class="review-submit-status" id="review-submit-status" role="status" aria-live="polite" hidden></p>
+                </form>
+                <p class="review-email-unavailable" id="review-email-unavailable" data-lumo-i18n="reviewEmailUnavailable" hidden>Lumo’s contact email is not configured, so review emails cannot be prepared yet.</p>
+            </section>
+            <footer class="poster-footer">
+                <strong>LUMO <span aria-hidden="true">✦</span> LEARNING TOGETHER</strong>
+                <span data-lumo-i18n="profilePosterDisclosure">Sample profile · Sessions are not available yet</span>
+            </footer>
+        </article>
+    </dialog>
+
+    <footer class="directory-footer">
+        <span>© 2026 Lumo · Human-centered learning prototype</span>
+        <a href="{{ url_for('home') }}" data-lumo-i18n="directoryBackFooter">Back to Lumo home</a>
+    </footer>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/lumo-language.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tutors.js') }}"></script>
+{% endblock %}

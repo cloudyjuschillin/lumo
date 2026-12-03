@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block meta %}
+    <meta name="description" content="Lumo teacher dashboard prototype">
+{% endblock %}
+
+{% block title %}
+    <title>Lumo | Teacher Dashboard</title>
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/teacher-dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <main class="teacher-app" id="main">
+        <aside class="teacher-sidebar" aria-label="Teacher navigation">
+            <a class="teacher-brand" href="{{ url_for('home') }}" aria-label="Lumo home">
+                <span class="teacher-brand-mark" aria-hidden="true"></span>
+                <span>Lumo</span>
+            </a>
+
+            <nav class="teacher-nav">
+                <a class="active" href="#overview" aria-current="page"><span aria-hidden="true">⌂</span><span>Overview</span></a>
+                <a href="#classes"><span aria-hidden="true">▦</span><span>Classes</span></a>
+                <a href="#assignments"><span aria-hidden="true">✓</span><span>Assignments</span></a>
+                <a href="#progress"><span aria-hidden="true">♙</span><span>Class progress</span></a>
+                <a href="#resources"><span aria-hidden="true">▤</span><span>Resources</span></a>
+            </nav>
+
+            <div class="sidebar-profile">
+                <span class="profile-avatar" id="sidebar-avatar">T</span>
+                <span class="profile-meta"><strong id="sidebar-name">Teacher</strong><small>Teacher account</small></span>
+                <a href="{{ url_for('signup') }}" aria-label="Back to profile">↗</a>
+            </div>
+        </aside>
+
+        <section class="teacher-workspace">
+            <header class="teacher-topbar">
+                <button class="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+                <label class="dashboard-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input type="search" id="dashboard-search" placeholder="Search classes or assignments" aria-label="Search classes or assignments">
+                </label>
+                <div class="topbar-actions">
+                    <button type="button" aria-label="Notifications">♢<span class="notification-dot"></span></button>
+                    <span class="topbar-avatar" id="topbar-avatar">T</span>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <section class="dashboard-heading" id="overview">
+                    <div>
+                        <p class="dashboard-eyebrow">TEACHER WORKSPACE</p>
+                        <h1>Good morning, <span id="teacher-name">Teacher</span></h1>
+                        <p>Here is what is happening in your classes today.</p>
+                        <p class="dashboard-preview-note">Sample dashboard preview · Actions are not connected to an account.</p>
+                    </div>
+                    <button class="new-class-button" type="button" id="new-class-button"><span aria-hidden="true">＋</span> New class</button>
+                </section>
+                <p class="dashboard-feedback" id="dashboard-feedback" role="status" aria-live="polite" hidden></p>
+                <p class="dashboard-empty-results" id="dashboard-empty-results" role="status" hidden>No classes or assignments match your search.</p>
+                <p class="visually-hidden" id="dashboard-search-status" role="status" aria-live="polite"></p>
+
+                <section class="metric-grid" aria-label="Teaching overview">
+                    <article class="metric-card">
+                        <span class="metric-icon green" aria-hidden="true">▦</span>
+                        <div><small>Active classes</small><strong>4</strong><span>Across 3 subjects</span></div>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-icon gold" aria-hidden="true">♙</span>
+                        <div><small>Total students</small><strong>128</strong><span>+8 this month</span></div>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-icon coral" aria-hidden="true">✓</span>
+                        <div><small>To review</small><strong>16</strong><span>Assignments pending</span></div>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-icon blue" aria-hidden="true">↗</span>
+                        <div><small>Weekly activity</small><strong>84%</strong><span>Student engagement</span></div>
+                    </article>
+                </section>
+
+                <div class="dashboard-grid">
+                    <section class="dashboard-panel classes-panel" id="classes">
+                        <div class="panel-heading">
+                            <div><p>CLASSES</p><h2>Your classes</h2></div>
+                            <button type="button" class="panel-link">View all <span aria-hidden="true">→</span></button>
+                        </div>
+                        <div class="class-list">
+                            <article class="class-row">
+                                <span class="class-mark sage" aria-hidden="true">M</span>
+                                <div class="class-info"><strong>Mathematics</strong><small>Grade 7 · Section A</small></div>
+                                <div class="class-progress"><span><b>32</b> students</span><i><em style="width:78%"></em></i></div>
+                                <button type="button" aria-label="Open Mathematics">•••</button>
+                            </article>
+                            <article class="class-row">
+                                <span class="class-mark blue" aria-hidden="true">S</span>
+                                <div class="class-info"><strong>Science</strong><small>Grade 7 · Section B</small></div>
+                                <div class="class-progress"><span><b>29</b> students</span><i><em style="width:66%"></em></i></div>
+                                <button type="button" aria-label="Open Science">•••</button>
+                            </article>
+                            <article class="class-row">
+                                <span class="class-mark coral" aria-hidden="true">E</span>
+                                <div class="class-info"><strong>English</strong><small>Grade 6 · Section A</small></div>
+                                <div class="class-progress"><span><b>35</b> students</span><i><em style="width:82%"></em></i></div>
+                                <button type="button" aria-label="Open English">•••</button>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="dashboard-panel assignment-panel" id="assignments">
+                        <div class="panel-heading">
+                            <div><p>ASSIGNMENTS</p><h2>Needs review</h2></div>
+                            <button type="button" class="panel-link">View all <span aria-hidden="true">→</span></button>
+                        </div>
+                        <div class="review-list">
+                            <article><span class="review-dot coral"></span><div><strong>Fractions practice</strong><small>Mathematics · 8 submissions</small></div><time>Today</time></article>
+                            <article><span class="review-dot gold"></span><div><strong>Plant life cycle</strong><small>Science · 5 submissions</small></div><time>Today</time></article>
+                            <article><span class="review-dot blue"></span><div><strong>Reading response</strong><small>English · 3 submissions</small></div><time>Tomorrow</time></article>
+                        </div>
+                    </section>
+
+                    <section class="dashboard-panel activity-panel" id="progress">
+                        <div class="panel-heading">
+                            <div><p>ACTIVITY</p><h2>Class progress</h2></div>
+                            <select aria-label="Activity period"><option>This week</option><option>This month</option></select>
+                        </div>
+                        <div class="activity-chart" aria-label="Weekly class activity chart">
+                            <div class="chart-y"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+                            <div class="chart-bars">
+                                <div><i style="height:54%"></i><span>Mon</span></div>
+                                <div><i style="height:68%"></i><span>Tue</span></div>
+                                <div><i style="height:61%"></i><span>Wed</span></div>
+                                <div><i style="height:82%"></i><span>Thu</span></div>
+                                <div><i style="height:74%"></i><span>Fri</span></div>
+                                <div><i style="height:38%"></i><span>Sat</span></div>
+                                <div><i style="height:48%"></i><span>Sun</span></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="dashboard-panel resource-panel" id="resources">
+                        <div class="panel-heading">
+                            <div><p>RESOURCES</p><h2>Quick create</h2></div>
+                        </div>
+                        <div class="quick-actions">
+                            <button type="button"><span aria-hidden="true">＋</span><strong>Assignment</strong><small>Create task</small></button>
+                            <button type="button"><span aria-hidden="true">▤</span><strong>Resource</strong><small>Add material</small></button>
+                            <button type="button"><span aria-hidden="true">◇</span><strong>Announcement</strong><small>Notify class</small></button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/teacher-dashboard.js') }}"></script>
+{% endblock %}

@@ -5,6 +5,7 @@ const successCopy = document.querySelector("#success-copy");
 const profileFeedback = document.querySelector("#profile-feedback");
 const nextStepLink = document.querySelector("#success-next-step");
 const createAnotherButton = document.querySelector("#create-another");
+const nameInput = document.querySelector("#full-name");
 let submittedName = "";
 let submittedRoleKey = "learnerRole";
 let submittedRoleFallback = "learner";
@@ -37,12 +38,22 @@ signupForm.addEventListener("submit", async (event) => {
             ? "Password must be at least 6 characters."
             : translate("profileNameRequired", "Enter your name, email, password (6+ chars), and a learning interest.");
         profileFeedback.hidden = false;
+        nameInput.setAttribute("aria-invalid", "true");
+        nameInput.focus();
         return;
     }
 
-    if (submitButton) {
-        submitButton.disabled = true;
+    nameInput.removeAttribute("aria-invalid");
+    submittedRoleKey = role === "Teacher" ? "teacherRole" : "learnerRole";
+    submittedRoleFallback = role.toLowerCase();
+    if (role === "Teacher") {
+        nextStepLink.href = `teacher-dashboard?name=${encodeURIComponent(submittedName)}`;
+        nextStepLink.querySelector("span:first-child").textContent = "Open teacher dashboard";
+    } else {
+        nextStepLink.href = `/human-development?category=${encodeURIComponent(interest)}#find-support`;
+        nextStepLink.querySelector("span:first-child").textContent = translate("signupRecommendedResources", "Explore matching resources");
     }
+    renderSuccess();
     profileFeedback.hidden = true;
 
     try {
@@ -79,11 +90,21 @@ signupForm.addEventListener("submit", async (event) => {
 
 createAnotherButton.addEventListener("click", () => {
     signupForm.reset();
+    nameInput.removeAttribute("aria-invalid");
     profileFeedback.textContent = "";
     profileFeedback.hidden = true;
     successPanel.hidden = true;
     signupForm.hidden = false;
+    nextStepLink.querySelector("span:first-child").textContent =
+        translate("signupRecommendedResources", "Explore matching resources");
     document.querySelector("#full-name").focus();
+});
+
+nameInput.addEventListener("input", () => {
+    if (!nameInput.value.trim()) return;
+    nameInput.removeAttribute("aria-invalid");
+    profileFeedback.textContent = "";
+    profileFeedback.hidden = true;
 });
 
 window.addEventListener("lumo-language-change", () => {
