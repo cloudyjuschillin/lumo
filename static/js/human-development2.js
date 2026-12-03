@@ -574,7 +574,7 @@
   let currentLanguage = 'en';
 
   function setLanguage(lang) {
-    currentLanguage = ['en', 'my'].includes(lang) && I18N_TRANSLATIONS[lang] ? lang : 'en';
+    currentLanguage = Object.prototype.hasOwnProperty.call(I18N_TRANSLATIONS, lang) ? lang : 'en';
     document.documentElement.lang = currentLanguage;
     document.documentElement.setAttribute('dir', currentLanguage === 'ar' ? 'rtl' : 'ltr');
     const languagePicker = document.getElementById('language-picker');

@@ -566,7 +566,7 @@
         }
     };
 
-    var supportedLanguages = ["en", "my"];
+    var supportedLanguages = Object.keys(messages);
     var language = "en";
     try {
         var savedLanguage = localStorage.getItem("lumo-language");

@@ -1104,7 +1104,7 @@ function isHttpUrl(value) {
 }
 
 function applyLanguage(language) {
-    currentLanguage = ["en", "my"].includes(language) && translations[language] ? language : "en";
+    currentLanguage = Object.prototype.hasOwnProperty.call(translations, language) ? language : "en";
     const isRtl = currentLanguage === "ar";
     document.documentElement.lang = currentLanguage;
     document.documentElement.dir = isRtl ? "rtl" : "ltr";
