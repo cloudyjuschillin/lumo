@@ -23,7 +23,7 @@
   top: max(16px, env(safe-area-inset-top));
   right: max(16px, env(safe-area-inset-right));
   bottom: max(16px, env(safe-area-inset-bottom));
-  z-index: 41;
+  z-index: 1001;
   display: flex;
   flex-direction: column;
   width: min(380px, calc(100vw - 32px));

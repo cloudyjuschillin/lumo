@@ -47,7 +47,6 @@ signupForm.addEventListener("submit", async (event) => {
     submittedRoleKey = role === "Teacher" ? "teacherRole" : "learnerRole";
     submittedRoleFallback = role.toLowerCase();
     if (role === "Teacher") {
-        nextStepLink.href = `teacher-dashboard?name=${encodeURIComponent(submittedName)}`;
         nextStepLink.querySelector("span:first-child").textContent = "Open teacher dashboard";
     } else {
         nextStepLink.href = `/human-development?category=${encodeURIComponent(interest)}#find-support`;
@@ -73,7 +72,9 @@ signupForm.addEventListener("submit", async (event) => {
         submittedName = fullName.split(/\s+/)[0];
         submittedRoleKey = role === "Teacher" ? "teacherRole" : role === "Mentor" ? "mentorRole" : "learnerRole";
         submittedRoleFallback = role.toLowerCase();
-        nextStepLink.href = data.next_url || `/?category=${encodeURIComponent(interest)}#find-support`;
+        nextStepLink.href = role === "Teacher"
+            ? `/teacher-dashboard?name=${encodeURIComponent(submittedName)}`
+            : data.next_url || `/?category=${encodeURIComponent(interest)}#find-support`;
         renderSuccess();
         signupForm.hidden = true;
         successPanel.hidden = false;
