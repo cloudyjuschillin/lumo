@@ -566,7 +566,7 @@
         }
     };
 
-    var supportedLanguages = ["en", "my", "es", "fr", "ar", "hi"];
+    var supportedLanguages = ["en", "my"];
     var language = "en";
     try {
         var savedLanguage = localStorage.getItem("lumo-language");

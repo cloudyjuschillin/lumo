@@ -1329,7 +1329,7 @@ body.human-development {
 
 .human-development .toolkit-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(290px, .8fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     align-items: stretch;
 }

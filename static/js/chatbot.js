@@ -37,11 +37,14 @@
 
   const messages = loadStored("chat-messages", []);
 
-  function setPanel(open) {
+  function setPanel(open, moveFocus = true) {
     chatPanel.classList.toggle("open", open);
-    chatToggle.style.display = open ? "none" : "block";
+    chatToggle.hidden = open;
+    chatToggle.setAttribute("aria-expanded", String(open));
+    chatPanel.setAttribute("aria-hidden", String(!open));
     saveStored("chat-open", open);
-    if (open) input.focus();
+    if (moveFocus && open) input.focus();
+    if (moveFocus && !open) chatToggle.focus();
   }
 
   function escapeHtml(s) {
@@ -338,5 +341,11 @@
   previewRemove.addEventListener("click", clearImage);
   chatToggle.addEventListener("click", () => setPanel(true));
   chatClose.addEventListener("click", () => setPanel(false));
-  setPanel(loadStored("chat-open", false));
+  chatPanel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setPanel(false);
+    }
+  });
+  setPanel(loadStored("chat-open", false), false);
 })();

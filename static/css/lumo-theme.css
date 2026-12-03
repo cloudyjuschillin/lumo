@@ -1,0 +1,1803 @@
+:root {
+    color-scheme: light;
+    --lumo-navy: #1d2c4c;
+    --lumo-navy-soft: #24385b;
+    --lumo-honey: #efc96a;
+    --lumo-honey-dark: #805c1e;
+    --lumo-pastel-blue: #edf2f8;
+    --lumo-pastel-honey: #fbf3e5;
+    --lumo-paper: #fff;
+    --lumo-muted: #596781;
+    --lumo-line: #dfe5ef;
+    --forest: var(--lumo-navy);
+    --leaf: var(--lumo-navy-soft);
+    --sun: var(--lumo-honey);
+    --coral: #d9a64a;
+    --mist: #f4f6fa;
+    --ink: var(--lumo-navy);
+    --paper: var(--lumo-paper);
+    --muted: var(--lumo-muted);
+    --card: var(--lumo-paper);
+    --line: var(--lumo-line);
+    --blue: var(--lumo-navy);
+    --blue-dark: #101c34;
+    --blue-soft: var(--lumo-pastel-blue);
+    --yellow: var(--lumo-honey);
+    --directory-ink: var(--lumo-navy);
+    --directory-muted: var(--lumo-muted);
+    --directory-green: var(--lumo-navy);
+    --directory-line: var(--lumo-line);
+    --td-ink: var(--lumo-navy);
+    --td-muted: var(--lumo-muted);
+    --td-line: var(--lumo-line);
+    --td-green: var(--lumo-navy);
+    --td-green-dark: var(--lumo-navy);
+    --td-paper: #f8f9fc;
+    --td-sage: var(--lumo-pastel-blue);
+}
+
+* {
+    scrollbar-color: #b6c1d2 #f4f6fa;
+}
+
+body {
+    color: var(--lumo-navy);
+    background: #f7f8fb;
+}
+
+body:not(.human-development) {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.btn {
+    border-color: var(--lumo-navy);
+    color: #fff;
+    background: var(--lumo-navy);
+    transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.btn:hover {
+    color: #fff;
+    background: var(--lumo-navy-soft);
+    box-shadow: 0 6px 16px rgb(23 36 63 / 15%);
+}
+
+a:hover {
+    text-underline-offset: .2em;
+}
+
+:focus-visible {
+    outline: 3px solid var(--lumo-navy);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px #fff;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 1000;
+    top: 12px;
+    left: 12px;
+    transform: translateY(calc(-100% - 16px));
+    border: 2px solid #fff;
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #fff;
+    background: var(--lumo-navy);
+    box-shadow: 0 4px 14px rgb(16 28 52 / 20%);
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 3px solid var(--lumo-honey);
+    outline-offset: 3px;
+}
+
+html[dir="rtl"] .skip-link {
+    right: 12px;
+    left: auto;
+}
+
+.human-development {
+    --forest: var(--lumo-navy);
+    --leaf: var(--lumo-navy-soft);
+    --sun: var(--lumo-honey);
+    --coral: #d9a64a;
+    --mist: #f4f6fa;
+    --ink: var(--lumo-navy);
+    --paper: #fff;
+    --muted: var(--lumo-muted);
+    --card: #fff;
+    --line: var(--lumo-line);
+    background: #f7f8fb;
+}
+
+body.human-development {
+    --forest: var(--lumo-navy);
+    --leaf: var(--lumo-navy-soft);
+    --sun: var(--lumo-honey);
+    --coral: var(--lumo-honey);
+    --mist: var(--lumo-pastel-blue);
+    --ink: var(--lumo-navy);
+    --paper: var(--lumo-paper);
+    --muted: var(--lumo-muted);
+    --card: var(--lumo-paper);
+    --line: var(--lumo-line);
+}
+
+body.human-development :target {
+    scroll-margin-top: 96px;
+}
+
+.human-development .top {
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.human-development header,
+.human-development nav {
+    background: #fff;
+}
+
+.human-development nav {
+    border-color: var(--lumo-line);
+}
+
+.human-development nav .logo,
+.human-development .hero h1 {
+    color: var(--lumo-navy);
+}
+
+.human-development nav .logo i {
+    display: inline-grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 9px;
+    color: #fff;
+    background: var(--lumo-navy);
+    box-shadow: none;
+    font-style: normal;
+}
+
+.human-development nav .logo i::after {
+    content: "L";
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.human-development nav ul a,
+.human-development nav .text-link,
+.human-development .hero-actions .text-link {
+    color: var(--lumo-navy);
+}
+
+.human-development nav ul a:hover,
+.human-development .hero-actions .text-link:hover {
+    color: var(--lumo-honey-dark);
+}
+
+.human-development .nav-actions .btn,
+.human-development nav .btn,
+.human-development .hero .btn,
+.human-development .timer-actions .btn,
+.human-development .study-task-toggle[aria-pressed="true"],
+.human-development .resource-card .resource-link,
+.human-development .resource-card .resource-visit {
+    border-color: var(--lumo-navy);
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.human-development .nav-actions .btn:hover,
+.human-development nav .btn:hover,
+.human-development .hero .btn:hover,
+.human-development .timer-actions .btn:hover,
+.human-development .resource-card .resource-link:hover,
+.human-development .resource-card .resource-visit:hover {
+    border-color: var(--lumo-navy-soft);
+    color: #fff;
+    background: var(--lumo-navy-soft);
+}
+
+.human-development .hero {
+    background:
+        radial-gradient(circle at 88% 18%, rgb(239 201 106 / 24%) 0 12%, transparent 12.2%),
+        radial-gradient(circle at 74% 76%, rgb(185 202 225 / 34%) 0 10%, transparent 10.2%),
+        #fff;
+    padding-block: clamp(40px, 6vw, 72px);
+}
+
+.human-development .hero .wrap {
+    min-height: 440px;
+    padding-block: 28px;
+}
+
+.human-development .hero h1,
+.human-development h2,
+.human-development .journey-step h3 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.human-development .hero .tag {
+    border-color: #f1dfba;
+    color: var(--lumo-honey-dark);
+    background: var(--lumo-pastel-honey);
+}
+
+.human-development .hero-note,
+.human-development .hero-copy>p:not(.hero-note) {
+    color: var(--lumo-muted);
+}
+
+.human-development .hero-sticker {
+    border: 1px solid #f1dfba;
+    color: var(--lumo-navy);
+    background: var(--lumo-pastel-honey);
+}
+
+.human-development .hero-sticker span:first-child,
+.human-development .pills .p2 {
+    color: var(--lumo-navy);
+    background-color: var(--lumo-honey);
+}
+
+.human-development .pills .p1 svg rect {
+    fill: var(--lumo-navy);
+}
+
+.human-development .pills .p1 svg path {
+    stroke: #fff;
+}
+
+.human-development .pills .p1 svg circle {
+    fill: var(--lumo-honey);
+}
+
+.human-development .section-kicker,
+.human-development .hero .section-kicker,
+.human-development .resource-card h3 a:hover,
+.human-development .text-button,
+.human-development .saved-toggle,
+.human-development .tutor-focus,
+.human-development .review-feedback {
+    color: var(--lumo-honey-dark);
+}
+
+.human-development .strip,
+.human-development .journey {
+    background: #fff;
+}
+
+.human-development .student-toolkit,
+.human-development .resource-finder,
+.human-development .about,
+.human-development #impact {
+    background: var(--lumo-pastel-blue);
+}
+
+.human-development .tool-card,
+.human-development .resource-card,
+.human-development .journey-step,
+.human-development .card {
+    border-color: var(--lumo-line);
+    background: #fff;
+}
+
+.human-development .focus-card {
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.human-development .focus-card :is(h3, p, label, .tool-note),
+.human-development .focus-card .timer-status {
+    color: #eef2f8;
+}
+
+.human-development .tool-icon,
+.human-development .resource-category,
+.human-development .tutor-demo-badge,
+.human-development .tutor-avatar,
+.human-development .step-number {
+    border-color: #e6d7b4;
+    color: var(--lumo-navy);
+    background: var(--lumo-pastel-honey);
+}
+
+.human-development .card .ic,
+.human-development .c1 .ic,
+.human-development .c3 .ic {
+    color: var(--lumo-navy);
+    background: var(--lumo-pastel-blue);
+}
+
+.human-development .c2 .ic,
+.human-development .c4 .ic {
+    color: var(--lumo-honey-dark);
+    background: var(--lumo-pastel-honey);
+}
+
+.human-development .journey-step {
+    box-shadow: 0 8px 24px rgb(23 36 63 / 4%);
+}
+
+.human-development .cta {
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.human-development .cta .section-kicker {
+    color: var(--lumo-honey);
+}
+
+.human-development .cta .btn {
+    border-color: var(--lumo-honey);
+    color: var(--lumo-navy);
+    background: var(--lumo-honey);
+}
+
+.human-development footer {
+    color: #eef2f8;
+    background: #101c34;
+}
+
+.human-development .bookmark-btn,
+.human-development .saved-toggle {
+    border-color: var(--lumo-line);
+}
+
+.human-development .saved-toggle.is-active,
+.human-development .resource-save[aria-pressed="true"] {
+    border-color: var(--lumo-navy);
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.human-development .progress-summary progress {
+    accent-color: var(--lumo-honey);
+}
+
+.human-development .tool-eyebrow {
+    color: var(--lumo-honey-dark);
+}
+
+.human-development .focus-card .tool-eyebrow {
+    color: var(--lumo-honey);
+}
+
+.human-development .study-task-form .btn {
+    border-color: var(--lumo-navy);
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.human-development .study-task-form .btn:hover {
+    border-color: var(--lumo-navy-soft);
+    background: var(--lumo-navy-soft);
+}
+
+.human-development .progress-summary progress::-webkit-progress-value,
+.human-development .progress-summary progress::-moz-progress-bar {
+    background: var(--lumo-honey);
+}
+
+.human-development .resource-badge,
+.human-development .resource-category,
+.human-development .category-digital,
+.human-development .category-educators,
+.human-development .category-wellbeing {
+    border-color: #e6d7b4;
+    color: var(--lumo-navy);
+    background: var(--lumo-pastel-honey);
+}
+
+.human-development .bookmark-btn {
+    border-color: var(--lumo-line);
+    color: var(--lumo-navy);
+    background: #fff;
+}
+
+.human-development .bookmark-btn:hover,
+.human-development .bookmark-btn.is-saved {
+    border-color: var(--lumo-honey);
+    color: var(--lumo-navy);
+    background: var(--lumo-pastel-honey);
+}
+
+.human-development .resource-card>p,
+.human-development .resource-region {
+    color: var(--lumo-muted);
+}
+
+.human-development .resource-card-bottom {
+    border-color: var(--lumo-line);
+}
+
+.human-development :is(input, select, textarea, button, a):focus-visible {
+    outline-color: var(--lumo-honey-dark);
+}
+
+.human-development .art .b1 {
+    background: var(--lumo-pastel-honey);
+}
+
+.human-development .art .b2 {
+    background: var(--lumo-navy-soft);
+}
+
+.directory-brand,
+.directory-footer a,
+.directory-kicker,
+.directory-intro .directory-kicker,
+.tutor-focus {
+    color: var(--lumo-navy);
+}
+
+.tutor-directory,
+.directory-content {
+    background: #f7f8fb;
+}
+
+.directory-header,
+.directory-footer,
+.tutor-card {
+    border-color: var(--lumo-line);
+    background: #fff;
+}
+
+.directory-brand span {
+    color: var(--lumo-honey-dark);
+}
+
+.profile-open {
+    border: 1px solid var(--lumo-navy);
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.profile-open:hover {
+    background: var(--lumo-navy-soft);
+}
+
+.directory-back:hover,
+.directory-footer a:hover {
+    color: var(--lumo-honey-dark);
+}
+
+.sample-disclosure {
+    border-color: var(--lumo-honey);
+    color: var(--lumo-muted);
+    background: var(--lumo-pastel-honey);
+}
+
+.signup-shell,
+.form-panel {
+    background: #fff;
+}
+
+.story-panel {
+    background: var(--lumo-navy);
+}
+
+.story-panel::before {
+    background: var(--lumo-navy-soft);
+}
+
+.story-panel::after {
+    background: var(--lumo-honey);
+    opacity: .18;
+}
+
+.story-panel .eyebrow,
+.story-panel .quote-mark,
+.story-panel .panel-note span {
+    color: var(--lumo-honey);
+}
+
+.story-panel .avatar {
+    color: var(--lumo-navy);
+    background: var(--lumo-honey);
+}
+
+.form-content h2,
+.mobile-brand,
+.form-content a {
+    color: var(--lumo-navy);
+}
+
+.progress {
+    background: var(--lumo-pastel-blue);
+}
+
+.progress-fill,
+.submit-button {
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.submit-button:hover {
+    background: var(--lumo-navy-soft);
+}
+
+.form-content a.submit-button,
+.form-content a.submit-button:hover {
+    color: #fff;
+}
+
+.role-card input:checked+.role-card-content {
+    border-color: var(--lumo-honey);
+    background: var(--lumo-pastel-honey);
+}
+
+.role-icon,
+.learner-icon,
+.teacher-icon,
+.mentor-icon,
+.success-icon {
+    color: var(--lumo-navy);
+    background: var(--lumo-pastel-blue);
+}
+
+.teacher-app {
+    --td-ink: var(--lumo-navy);
+    --td-muted: var(--lumo-muted);
+    --td-line: var(--lumo-line);
+    --td-green: var(--lumo-navy);
+    --td-green-dark: var(--lumo-navy);
+    --td-paper: #f7f8fb;
+    --td-sage: var(--lumo-pastel-blue);
+}
+
+.teacher-sidebar {
+    background: var(--lumo-navy);
+}
+
+.teacher-brand-mark,
+.profile-avatar,
+.topbar-avatar {
+    color: var(--lumo-navy);
+    background: var(--lumo-honey);
+}
+
+.new-class-button,
+.class-progress em,
+.chart-bars i {
+    background: var(--lumo-navy);
+}
+
+.metric-icon.green,
+.class-mark.sage,
+.quick-actions button>span {
+    color: var(--lumo-navy);
+    background: var(--lumo-pastel-blue);
+}
+
+.metric-icon.gold,
+.metric-icon.coral,
+.class-mark.coral {
+    color: var(--lumo-honey-dark);
+    background: var(--lumo-pastel-honey);
+}
+
+.teacher-topbar,
+.dashboard-panel,
+.metric-card {
+    border-color: var(--lumo-line);
+    background: #fff;
+}
+
+#chat-toggle,
+#chat-panel .chat-header,
+#chat-panel #send-btn {
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+#chat-panel #user-input:focus,
+#chat-panel #attach-btn:focus-visible,
+#chat-panel #send-btn:focus-visible {
+    border-color: var(--lumo-honey-dark);
+    outline-color: var(--lumo-honey-dark);
+}
+
+@media (max-width: 900px) {
+    .human-development .hero .wrap {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-block: 36px 26px;
+    }
+
+    .human-development .hero-copy {
+        max-width: 720px;
+    }
+
+    .human-development .hero h1 {
+        max-width: 18ch;
+        font-size: clamp(34px, 5.2vw, 48px);
+    }
+
+    .human-development .pills {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+.human-development footer .contact-email-link {
+    color: #fff;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+    text-decoration-color: var(--lumo-honey);
+    text-underline-offset: 4px;
+}
+
+/* Keep the focus timer legible on its dark study card. */
+.human-development .focus-card {
+    color: #fff;
+    background: linear-gradient(145deg, var(--lumo-navy), var(--lumo-navy-soft));
+}
+
+.human-development .focus-card h3,
+.human-development .focus-card .timer-face {
+    color: #fff;
+}
+
+.human-development .focus-card :is(p, label, .tool-note, .timer-status) {
+    color: #e5eaf2;
+}
+
+.human-development .focus-card .tool-eyebrow {
+    color: var(--lumo-honey);
+}
+
+.human-development .focus-card .timer-choice select {
+    border-color: var(--lumo-line);
+    color: var(--lumo-navy);
+    background: #fff;
+}
+
+.human-development .focus-card .timer-actions .btn {
+    border-color: var(--lumo-honey);
+    color: var(--lumo-navy);
+    background: var(--lumo-honey);
+    box-shadow: none;
+}
+
+.human-development .focus-card .timer-actions .btn:hover {
+    color: var(--lumo-navy);
+    background: #f5d98d;
+}
+
+.human-development .focus-card .timer-actions .btn:disabled {
+    opacity: .78;
+    cursor: not-allowed;
+}
+
+.human-development .focus-card .timer-secondary {
+    border: 1px solid rgb(255 255 255 / 34%);
+    color: #fff;
+    background: rgb(255 255 255 / 8%);
+}
+
+.human-development .focus-card .timer-secondary:disabled {
+    opacity: .65;
+}
+
+@media (max-width: 700px) {
+    .human-development .nav-actions,
+    .lumo-explore .nav-actions {
+        flex: 0 0 auto;
+        gap: 7px;
+    }
+
+    .human-development .language-picker select,
+    .lumo-explore .language-picker select {
+        width: 108px;
+        min-width: 0;
+        max-width: 108px;
+        padding-inline: 10px 26px;
+        font-size: 13px;
+    }
+
+    .human-development .nav-actions .nav-cta-desktop,
+    .lumo-explore .nav-actions .nav-cta-desktop {
+        min-height: 44px;
+        padding-inline: 12px;
+        border-radius: 13px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .human-development .nav-toggle,
+    .lumo-explore .nav-toggle {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        border: 1px solid var(--lumo-line);
+        border-radius: 13px;
+        color: var(--lumo-navy);
+        background: #fff;
+    }
+}
+
+.lumo-explore {
+    --blue: var(--lumo-navy);
+    --blue-dark: #101c34;
+    --blue-soft: var(--lumo-pastel-blue);
+    --ink: var(--lumo-navy);
+    --muted: var(--lumo-muted);
+    --paper: var(--lumo-paper);
+    --mist: var(--lumo-pastel-blue);
+    --line: var(--lumo-line);
+    --yellow: var(--lumo-honey);
+    --forest: var(--lumo-navy);
+    --leaf: var(--lumo-navy-soft);
+    --sun: var(--lumo-honey);
+    --coral: var(--lumo-honey);
+    color: var(--lumo-navy);
+    background: var(--lumo-paper);
+}
+
+.lumo-explore .top {
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.lumo-explore header,
+.lumo-explore nav {
+    border-color: var(--lumo-line);
+    background: #fff;
+}
+
+.lumo-explore nav .logo,
+.lumo-explore nav ul a {
+    color: var(--lumo-navy);
+}
+
+.lumo-explore nav ul a:hover,
+.lumo-explore .text-link:hover,
+.lumo-explore .course-content a:hover,
+.lumo-explore .opportunity-links a:hover {
+    color: var(--lumo-honey-dark);
+}
+
+.lumo-explore .hero {
+    background:
+        radial-gradient(ellipse at 86% 22%, rgb(239 201 106 / 20%), transparent 34%),
+        linear-gradient(125deg, #fff 0%, #fff 48%, var(--lumo-pastel-blue) 100%);
+}
+
+.lumo-explore .tag,
+.lumo-explore .section-kicker {
+    color: var(--lumo-honey-dark);
+}
+
+.lumo-explore .hero-art::before {
+    background: linear-gradient(145deg, var(--lumo-pastel-honey), var(--lumo-pastel-blue));
+}
+
+.lumo-explore .art-orbit {
+    border-color: rgb(128 92 30 / 18%);
+}
+
+.lumo-explore .floating-note,
+.lumo-explore .course-card,
+.lumo-explore .opportunity-card,
+.lumo-explore .workshop-card,
+.lumo-explore .route-form,
+.lumo-explore .instructor-form {
+    border-color: var(--lumo-line);
+}
+
+.lumo-explore .floating-note {
+    color: var(--lumo-navy);
+}
+
+.lumo-explore .note-icon,
+.lumo-explore .card .ic,
+.lumo-explore .opportunity-icon {
+    color: var(--lumo-navy);
+    background: var(--lumo-pastel-honey);
+}
+
+.lumo-explore .stats {
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.lumo-explore .stats .stat {
+    border-color: rgb(255 255 255 / 18%);
+}
+
+.lumo-explore .stats .stat strong {
+    color: var(--lumo-honey);
+}
+
+.lumo-explore .strip {
+    color: var(--lumo-navy);
+    background: var(--lumo-pastel-honey);
+}
+
+.lumo-explore .courses,
+.lumo-explore .opportunities,
+.lumo-explore .route-section {
+    background: var(--lumo-pastel-blue);
+}
+
+.lumo-explore .features,
+.lumo-explore .workshops,
+.lumo-explore .instructor-section {
+    background: #fff;
+}
+
+.lumo-explore .about,
+.lumo-explore .closing-cta {
+    background: var(--lumo-pastel-honey);
+}
+
+.lumo-explore .course-card,
+.lumo-explore .opportunity-card,
+.lumo-explore .workshop-card,
+.lumo-explore .route-form,
+.lumo-explore .instructor-form {
+    background: #fff;
+}
+
+.lumo-explore .opportunity-card-blue {
+    background: var(--lumo-pastel-honey);
+}
+
+.lumo-explore .course-art-digital,
+.lumo-explore .course-art-numbers {
+    background: linear-gradient(135deg, var(--lumo-pastel-blue), #d9e2ef);
+}
+
+.lumo-explore .course-art-life {
+    background: linear-gradient(135deg, var(--lumo-pastel-honey), #f1dfb8);
+}
+
+.lumo-explore .shape-screen,
+.lumo-explore .shape-chart,
+.lumo-explore .mentor-tile span {
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.lumo-explore .shape-book,
+.lumo-explore .shape-sun,
+.lumo-explore .mentor-tile-three span {
+    color: var(--lumo-navy);
+    background: var(--lumo-honey);
+}
+
+.lumo-explore .workshop-number {
+    color: var(--lumo-honey-dark);
+}
+
+.lumo-explore .text-button,
+.lumo-explore .course-content a,
+.lumo-explore .opportunity-links a,
+.lumo-explore .route-result a,
+.lumo-explore .form-feedback {
+    color: var(--lumo-navy);
+}
+
+.lumo-explore .route-result,
+.lumo-explore .course-preview {
+    border-color: var(--lumo-honey-dark);
+    background: var(--lumo-pastel-honey);
+}
+
+.lumo-explore .testimonials {
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.lumo-explore .testimonials .section-kicker {
+    color: var(--lumo-honey);
+}
+
+.lumo-explore .story-grid blockquote {
+    border-color: rgb(255 255 255 / 16%);
+    background: var(--lumo-navy-soft);
+}
+
+.lumo-explore .story-grid blockquote > p {
+    color: #fff;
+}
+
+.lumo-explore .story-grid blockquote footer,
+.lumo-explore .story-grid blockquote footer span,
+.lumo-explore .story-note {
+    color: #e3e9f2;
+}
+
+.lumo-explore .cta,
+.lumo-explore > footer {
+    color: #fff;
+    background: var(--lumo-navy);
+}
+
+.lumo-explore .cta p {
+    color: #e3e9f2;
+}
+
+.lumo-explore .cta .btn,
+.lumo-explore .closing-cta .btn {
+    border-color: var(--lumo-honey);
+    color: var(--lumo-navy);
+    background: var(--lumo-honey);
+}
+
+.lumo-explore .cta .btn:hover,
+.lumo-explore .closing-cta .btn:hover {
+    border-color: #e2b950;
+    background: #e2b950;
+}
+
+.lumo-explore :is(input, select, textarea, button, a):focus-visible {
+    outline-color: var(--lumo-honey-dark);
+}
+
+/* User-facing visual refresh */
+:root {
+    --lumo-canvas: #f5f7fb;
+    --lumo-card-shadow: 0 14px 34px rgb(29 44 76 / 7%);
+}
+
+html {
+    scroll-padding-top: 72px;
+}
+
+body.human-development,
+body.lumo-explore {
+    background: var(--lumo-canvas);
+}
+
+.human-development header,
+.lumo-explore header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgb(29 44 76 / 8%);
+    background: rgb(255 255 255 / 94%);
+    box-shadow: 0 5px 20px rgb(29 44 76 / 5%);
+    backdrop-filter: blur(14px);
+}
+
+.human-development nav,
+.lumo-explore nav {
+    min-height: 72px;
+}
+
+.human-development .hero h1,
+.human-development h2,
+.human-development .journey-step h3,
+.lumo-explore .hero h1,
+.lumo-explore h2,
+.lumo-explore h3 {
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    letter-spacing: -.035em;
+}
+
+.human-development .hero h1,
+.lumo-explore .hero h1 {
+    line-height: 1.04;
+}
+
+.human-development .hero .btn,
+.lumo-explore .hero .btn {
+    border-color: var(--lumo-honey);
+    color: var(--lumo-navy);
+    background: var(--lumo-honey);
+    box-shadow: 0 10px 24px rgb(128 92 30 / 16%);
+}
+
+.human-development .hero .btn:hover,
+.lumo-explore .hero .btn:hover {
+    border-color: #e2b950;
+    color: var(--lumo-navy);
+    background: #e2b950;
+}
+
+.human-development .tool-card,
+.human-development .resource-card,
+.human-development .journey-step,
+.lumo-explore .course-card,
+.lumo-explore .opportunity-card,
+.lumo-explore .workshop-card {
+    border-radius: 20px;
+    box-shadow: var(--lumo-card-shadow);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.human-development .language-picker select,
+.lumo-explore .language-picker select {
+    min-height: 44px;
+    border: 1px solid var(--lumo-line);
+    border-radius: 999px;
+    padding: 0 14px;
+    color: var(--lumo-navy);
+    background: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.human-development .language-picker select:focus-visible,
+.lumo-explore .language-picker select:focus-visible {
+    border-color: var(--lumo-honey-dark);
+    outline-color: var(--lumo-honey-dark);
+    box-shadow: 0 0 0 3px rgb(239 201 106 / 24%);
+}
+
+body.human-development :target {
+    scroll-margin-top: 12px;
+}
+.lumo-explore :target {
+    scroll-margin-top: 12px;
+}
+
+.lumo-explore .test-prep {
+    background: linear-gradient(135deg, var(--lumo-pastel-honey) 0%, #fff 54%, var(--lumo-pastel-blue) 100%);
+}
+
+.lumo-explore .test-prep .section-intro {
+    max-width: 68ch;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.lumo-explore .test-prep .opportunity-grid {
+    gap: 18px;
+}
+
+.lumo-explore .test-prep .opportunity-card {
+    min-height: 100%;
+    border-color: rgb(29 44 76 / 10%);
+    border-radius: 22px;
+    padding: clamp(22px, 3vw, 32px);
+    box-shadow: 0 14px 34px rgb(29 44 76 / 8%);
+}
+
+.lumo-explore .test-prep .opportunity-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    border-radius: 15px;
+    color: var(--lumo-navy);
+    background: var(--lumo-honey);
+    font-size: 18px;
+    font-weight: 850;
+}
+
+.lumo-explore .test-prep .opportunity-card h3 {
+    margin: 8px 0 10px;
+    font-size: clamp(21px, 2.1vw, 25px);
+    line-height: 1.2;
+}
+
+.lumo-explore .test-prep .opportunity-card > p:not(.course-tag) {
+    color: var(--lumo-muted);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.lumo-explore .test-prep .opportunity-links a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.lumo-explore .test-prep .exam-guide-facts {
+    display: grid;
+    gap: 10px;
+    margin: 8px 0 18px;
+    padding: 14px;
+    border: 1px solid rgb(29 44 76 / 10%);
+    border-radius: 14px;
+    background: rgb(246 248 251 / 86%);
+}
+
+.lumo-explore .test-prep .exam-guide-facts > div {
+    display: grid;
+    gap: 4px;
+}
+
+.lumo-explore .test-prep .exam-guide-facts dt {
+    color: var(--lumo-muted);
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.lumo-explore .test-prep .exam-guide-facts dd {
+    margin: 0;
+    color: var(--lumo-navy);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.55;
+}
+
+@media (hover: hover) {
+    .human-development .tool-card:hover,
+    .human-development .resource-card:hover,
+    .human-development .journey-step:hover,
+    .lumo-explore .course-card:hover,
+    .lumo-explore .opportunity-card:hover,
+    .lumo-explore .workshop-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 42px rgb(29 44 76 / 12%);
+    }
+}
+
+@media (max-width: 700px) {
+    .human-development nav,
+    .lumo-explore nav {
+        min-height: 64px;
+    }
+
+    .lumo-explore .test-prep .opportunity-card {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .human-development .tool-card,
+    .human-development .resource-card,
+    .human-development .journey-step,
+    .lumo-explore .course-card,
+    .lumo-explore .opportunity-card,
+    .lumo-explore .workshop-card {
+        transition: none;
+    }
+}
+
+/* Lumo 2026 — a brighter, more distinctive learning studio */
+:root {
+    --lumo-navy: #1d2c4c;
+    --lumo-navy-soft: #24385b;
+    --lumo-honey: #efc96a;
+    --lumo-honey-dark: #805c1e;
+    --lumo-pastel-blue: #edf2f8;
+    --lumo-pastel-honey: #fbf3e5;
+    --lumo-paper: #fff;
+    --lumo-muted: #596781;
+    --lumo-line: #dfe5ef;
+    --lumo-electric: #1d2c4c;
+    --lumo-electric-deep: #24385b;
+    --lumo-canvas: #f5f7fb;
+    --lumo-card-shadow: 0 18px 48px rgb(29 44 76 / 8%);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--lumo-navy);
+    background: var(--lumo-canvas);
+    font-family: Inter, "Noto Sans Myanmar", "Myanmar Text", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+body.human-development,
+body.lumo-explore {
+    background: var(--lumo-canvas);
+}
+
+body :is(button, input, select, textarea) {
+    font-family: inherit;
+}
+
+body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    border-color: var(--lumo-line);
+    border-radius: 14px;
+    background-color: #fff;
+}
+
+body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+    border-color: var(--lumo-electric);
+    box-shadow: 0 0 0 4px rgb(29 44 76 / 13%);
+}
+
+body :is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--lumo-electric);
+    outline-offset: 3px;
+}
+
+.btn,
+.btn.coral {
+    min-height: 48px;
+    border: 1px solid transparent;
+    border-radius: 15px;
+    color: #fff;
+    background: linear-gradient(125deg, var(--lumo-electric), var(--lumo-electric-deep));
+    box-shadow: 0 10px 24px rgb(29 44 76 / 20%);
+    font-weight: 750;
+    letter-spacing: -.01em;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+.btn:hover,
+.btn.coral:hover {
+    border-color: transparent;
+    color: #fff;
+    background: linear-gradient(125deg, #30466d, #24385b);
+    box-shadow: 0 14px 30px rgb(29 44 76 / 27%);
+    transform: translateY(-2px);
+}
+
+.human-development .top,
+.lumo-explore .top {
+    color: #fff;
+    background: linear-gradient(100deg, #1d2c4c 0%, #24385b 56%, #354a70 100%);
+}
+
+.human-development header,
+.lumo-explore header {
+    border-bottom: 1px solid rgb(29 44 76 / 7%);
+    background: rgb(255 254 250 / 91%);
+    box-shadow: 0 6px 24px rgb(29 44 76 / 5%);
+    backdrop-filter: blur(18px);
+}
+
+.human-development nav,
+.lumo-explore nav {
+    min-height: 76px;
+    background: transparent;
+}
+
+.human-development nav .logo,
+.lumo-explore nav .logo {
+    gap: 10px;
+    color: var(--lumo-navy);
+    font-size: 21px;
+    font-weight: 850;
+    letter-spacing: -.055em;
+}
+
+.human-development nav .logo i,
+.lumo-explore nav .logo i {
+    display: inline-grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 13px;
+    color: #fff;
+    background: linear-gradient(145deg, #24385b, #1d2c4c);
+    box-shadow: 0 7px 16px rgb(29 44 76 / 22%);
+}
+
+.human-development nav ul a,
+.lumo-explore nav ul a {
+    border-radius: 10px;
+    color: #444a66;
+    font-weight: 650;
+    transition: color .18s ease, background-color .18s ease;
+}
+
+.human-development nav ul a:hover,
+.lumo-explore nav ul a:hover {
+    color: var(--lumo-electric-deep);
+    background: var(--lumo-pastel-blue);
+}
+
+.human-development .nav-actions .btn,
+.lumo-explore .nav-actions .btn,
+.human-development nav .btn,
+.lumo-explore nav .btn {
+    color: #fff;
+    background: linear-gradient(125deg, var(--lumo-electric), var(--lumo-electric-deep));
+}
+
+.human-development .language-picker select,
+.lumo-explore .language-picker select {
+    min-height: 44px;
+    border: 1px solid var(--lumo-line);
+    border-radius: 12px;
+    padding-inline: 14px 32px;
+    color: var(--lumo-navy);
+    background-color: #fff;
+    font-weight: 700;
+}
+
+.human-development .hero,
+.lumo-explore .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 77% 12%, rgb(239 201 106 / 25%), transparent 29%),
+        radial-gradient(ellipse at 8% 90%, rgb(29 44 76 / 10%), transparent 36%),
+        linear-gradient(120deg, #fbfbff 0%, #fff 52%, #f2f5fa 100%);
+}
+
+.human-development .hero .wrap,
+.lumo-explore .hero .wrap {
+    position: relative;
+    z-index: 1;
+    min-height: 570px;
+    align-items: center;
+    gap: clamp(28px, 5vw, 76px);
+    padding-block: clamp(46px, 7vw, 82px);
+}
+
+.human-development .hero-copy,
+.lumo-explore .hero-copy {
+    max-width: 620px;
+}
+
+.human-development .hero .tag,
+.lumo-explore .hero .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgb(29 44 76 / 16%);
+    border-radius: 999px;
+    padding: 9px 14px;
+    color: var(--lumo-electric-deep);
+    background: #fff;
+    box-shadow: 0 6px 20px rgb(29 44 76 / 5%);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .055em;
+}
+
+.human-development .hero h1,
+.lumo-explore .hero h1 {
+    max-width: 12ch;
+    margin: 20px 0 18px;
+    color: var(--lumo-navy);
+    font-family: Inter, "Noto Sans Myanmar", "Myanmar Text", "Segoe UI", system-ui, sans-serif;
+    font-size: clamp(46px, 6.4vw, 76px);
+    font-weight: 830;
+    letter-spacing: -.075em;
+    line-height: .99;
+}
+
+.human-development h2,
+.human-development h3,
+.lumo-explore h2,
+.lumo-explore h3 {
+    font-family: Inter, "Noto Sans Myanmar", "Myanmar Text", "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -.045em;
+}
+
+.human-development .hero-copy > p:not(.hero-note),
+.lumo-explore .hero-copy > p {
+    max-width: 55ch;
+    color: var(--lumo-muted);
+    font-size: clamp(16px, 1.45vw, 18px);
+    line-height: 1.75;
+}
+
+.human-development .hero .btn,
+.lumo-explore .hero .btn {
+    border-color: transparent;
+    color: #fff;
+    background: linear-gradient(125deg, var(--lumo-electric), var(--lumo-electric-deep));
+    box-shadow: 0 12px 28px rgb(29 44 76 / 24%);
+}
+
+.human-development .hero .text-link,
+.lumo-explore .hero .text-link {
+    color: var(--lumo-navy);
+    font-weight: 750;
+}
+
+.human-development .hero-note {
+    max-width: 50ch;
+    color: var(--lumo-muted);
+    line-height: 1.6;
+}
+
+.human-development .pills {
+    position: relative;
+    display: grid;
+    width: min(100%, 520px);
+    min-height: 420px;
+    height: min(460px, 45vw);
+    justify-self: end;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 34px;
+    background:
+        radial-gradient(circle at 50% 42%, rgb(239 201 106 / 26%) 0 18%, transparent 18.5%),
+        radial-gradient(circle at 82% 18%, rgb(239 201 106 / 18%) 0 12%, transparent 12.5%),
+        radial-gradient(rgb(255 255 255 / 10%) 1px, transparent 1.5px) 0 0 / 20px 20px,
+        linear-gradient(145deg, #1d2c4c 0%, #24385b 55%, #354a70 100%);
+    box-shadow: 0 28px 70px rgb(29 44 76 / 24%);
+}
+
+.human-development .pills::before {
+    position: absolute;
+    top: -95px;
+    left: -90px;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 50%;
+    content: "";
+}
+
+.human-development .pills::after {
+    position: absolute;
+    right: -105px;
+    bottom: -115px;
+    width: 285px;
+    height: 285px;
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 50%;
+    content: "";
+}
+
+.human-development .pills .p1 {
+    top: 47%;
+    left: 50%;
+    z-index: 1;
+    width: 220px;
+    height: 220px;
+    transform: translate(-50%, -58%);
+}
+
+.human-development .pills .p1 svg {
+    width: 100%;
+    height: 100%;
+}
+
+.human-development .pills .p1 svg rect {
+    fill: #fff8e9;
+}
+
+.human-development .pills .p1 svg path:first-of-type {
+    stroke: #efc96a;
+}
+
+.human-development .pills .p1 svg path:last-of-type {
+    stroke: #1d2c4c;
+}
+
+.human-development .pills .p1 svg circle {
+    fill: var(--lumo-honey);
+}
+
+.human-development .pills .p2 {
+    top: 28px;
+    right: 30px;
+    z-index: 2;
+    width: 74px;
+    height: 74px;
+    background: var(--lumo-honey);
+    box-shadow: 0 12px 30px rgb(29 44 76 / 22%);
+}
+
+.human-development .pills .p2 svg path:last-child {
+    fill: #805c1e;
+}
+
+.human-development .hero-sticker {
+    bottom: 30px;
+    left: 50%;
+    z-index: 2;
+    border: 1px solid rgb(255 255 255 / 75%);
+    border-radius: 16px;
+    padding: 12px 18px 12px 14px;
+    color: var(--lumo-navy);
+    background: #fff;
+    box-shadow: 0 12px 30px rgb(29 44 76 / 20%);
+    font-size: 14px;
+    font-weight: 750;
+    transform: translateX(-50%);
+}
+
+.human-development .hero-sticker span:first-child {
+    display: inline-grid;
+    width: 26px;
+    height: 26px;
+    margin-right: 8px;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--lumo-navy);
+    background: var(--lumo-honey);
+}
+
+.human-development .hero-sticker span:last-child {
+    color: var(--lumo-navy);
+}
+
+.lumo-explore .hero-art {
+    min-height: 440px;
+}
+
+.lumo-explore .hero-art::before {
+    background:
+        radial-gradient(circle at 50% 50%, rgb(239 201 106 / 48%), transparent 61%),
+        linear-gradient(145deg, #fbf3e5, #edf2f8);
+    box-shadow: 0 30px 70px rgb(29 44 76 / 16%);
+}
+
+.lumo-explore .art-orbit {
+    border-color: rgb(29 44 76 / 22%);
+}
+
+.human-development .strip,
+.lumo-explore .strip {
+    border-block: 1px solid var(--lumo-line);
+    color: var(--lumo-navy);
+    background: #fff;
+}
+
+.human-development .student-toolkit,
+.human-development .resource-finder,
+.human-development .about,
+.human-development #impact,
+.lumo-explore .courses,
+.lumo-explore .opportunities,
+.lumo-explore .route-section {
+    background: #f2f5fa;
+}
+
+.human-development .journey,
+.lumo-explore .features,
+.lumo-explore .workshops,
+.lumo-explore .instructor-section {
+    background: #fff;
+}
+
+.human-development .toolkit-heading h2,
+.human-development .finder-intro h2,
+.human-development .about h2,
+.lumo-explore .section-heading h2,
+.lumo-explore .finder-heading h2 {
+    color: var(--lumo-navy);
+    font-size: clamp(32px, 4.2vw, 48px);
+    font-weight: 820;
+    line-height: 1.08;
+}
+
+.human-development .section-kicker,
+.lumo-explore .section-kicker {
+    color: var(--lumo-electric-deep);
+}
+
+.human-development .tool-card,
+.human-development .resource-card,
+.human-development .journey-step,
+.human-development .card,
+.human-development .review-card,
+.lumo-explore .course-card,
+.lumo-explore .opportunity-card,
+.lumo-explore .workshop-card,
+.lumo-explore .route-form,
+.lumo-explore .instructor-form,
+.signup-shell,
+.teacher-app .teacher-panel,
+.teacher-app .teacher-stat-card,
+.directory-page .directory-card {
+    border: 1px solid var(--lumo-line);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: var(--lumo-card-shadow);
+}
+
+.human-development .tool-card,
+.human-development .resource-card,
+.human-development .journey-step,
+.lumo-explore .course-card,
+.lumo-explore .opportunity-card,
+.lumo-explore .workshop-card {
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.human-development .tool-card:hover,
+.human-development .resource-card:hover,
+.human-development .journey-step:hover,
+.lumo-explore .course-card:hover,
+.lumo-explore .opportunity-card:hover,
+.lumo-explore .workshop-card:hover {
+    border-color: rgb(29 44 76 / 28%);
+    box-shadow: 0 24px 54px rgb(29 44 76 / 13%);
+}
+
+.human-development .resource-finder .finder-tools,
+.lumo-explore .route-form,
+.lumo-explore .instructor-form {
+    border-radius: 22px;
+    box-shadow: 0 14px 38px rgb(29 44 76 / 7%);
+}
+
+.human-development .saved-toggle,
+.human-development .timer-secondary,
+.lumo-explore .text-button {
+    border-radius: 12px;
+}
+
+.human-development .student-toolkit,
+.human-development .resource-finder,
+.human-development .journey,
+.human-development .about,
+.human-development #impact,
+.lumo-explore .courses,
+.lumo-explore .opportunities,
+.lumo-explore .workshops,
+.lumo-explore .route-section,
+.lumo-explore .instructor-section {
+    padding-block: clamp(58px, 8vw, 104px);
+}
+
+.human-development .test-prep,
+.lumo-explore .test-prep {
+    background:
+        radial-gradient(ellipse at 94% 2%, rgb(239 201 106 / 22%), transparent 30%),
+        linear-gradient(145deg, #edf2f8, #fff 65%, #f2f5fa);
+}
+
+.lumo-explore .test-prep .opportunity-card {
+    border: 1px solid rgb(29 44 76 / 12%);
+    background: rgb(255 255 255 / 94%);
+}
+
+.lumo-explore .test-prep .opportunity-icon,
+.human-development .tool-icon,
+.lumo-explore .note-icon {
+    border-radius: 15px;
+    color: var(--lumo-electric-deep);
+    background: var(--lumo-pastel-blue);
+}
+
+.lumo-explore .test-prep .opportunity-links a,
+.lumo-explore .course-content a,
+.lumo-explore .route-result a {
+    color: var(--lumo-electric-deep);
+    font-weight: 750;
+}
+
+.human-development .cta,
+.lumo-explore .cta,
+.lumo-explore > footer {
+    background: linear-gradient(120deg, #1d2c4c, #24385b 60%, #354a70);
+}
+
+.human-development .cta .btn,
+.lumo-explore .cta .btn,
+.lumo-explore .closing-cta .btn {
+    border-color: var(--lumo-honey);
+    color: var(--lumo-navy);
+    background: var(--lumo-honey);
+    box-shadow: 0 10px 22px rgb(0 0 0 / 12%);
+}
+
+.human-development .cta .btn:hover,
+.lumo-explore .cta .btn:hover,
+.lumo-explore .closing-cta .btn:hover {
+    color: var(--lumo-navy);
+    background: #f5d98d;
+}
+
+@media (max-width: 900px) {
+    .human-development .hero .wrap,
+    .lumo-explore .hero .wrap {
+        min-height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .human-development .hero-copy,
+    .lumo-explore .hero-copy {
+        max-width: 720px;
+    }
+
+    .human-development .pills {
+        width: min(100%, 620px);
+        height: 400px;
+        justify-self: center;
+    }
+
+    .lumo-explore .hero-art {
+        min-height: 360px;
+    }
+}
+
+@media (max-width: 600px) {
+    .human-development .top .wrap,
+    .lumo-explore .top .wrap {
+        justify-content: center;
+        gap: 6px;
+        text-align: center;
+    }
+
+    .human-development nav,
+    .lumo-explore nav {
+        min-height: 66px;
+    }
+
+    .human-development .hero .wrap,
+    .lumo-explore .hero .wrap {
+        gap: 28px;
+        padding-block: 44px 52px;
+    }
+
+    .human-development .hero h1,
+    .lumo-explore .hero h1 {
+        max-width: 13ch;
+        font-size: clamp(42px, 12vw, 58px);
+        letter-spacing: -.065em;
+    }
+
+    .human-development .pills {
+        min-height: 310px;
+        height: 310px;
+        border-radius: 26px;
+    }
+
+    .human-development .pills .p1 {
+        width: 178px;
+        height: 178px;
+    }
+
+    .human-development .pills .p2 {
+        top: 18px;
+        right: 18px;
+        width: 60px;
+        height: 60px;
+    }
+
+    .human-development .pills .p2 svg {
+        width: 40px;
+    }
+
+    .human-development .hero-sticker {
+        bottom: 18px;
+        max-width: calc(100% - 28px);
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .human-development .hero-actions,
+    .lumo-explore .hero-actions {
+        align-items: stretch;
+    }
+
+    .human-development .hero-actions .btn,
+    .lumo-explore .hero-actions .btn {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn,
+    .human-development .tool-card,
+    .human-development .resource-card,
+    .human-development .journey-step,
+    .lumo-explore .course-card,
+    .lumo-explore .opportunity-card,
+    .lumo-explore .workshop-card {
+        transition: none;
+    }
+}

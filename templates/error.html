@@ -9,7 +9,8 @@
 {% endblock %}
 
 {% block content %}
-    <main class="wrap error-page" style="padding: clamp(56px, 12vw, 112px) 0; text-align: center;">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <main class="wrap error-page" id="main" style="padding: clamp(56px, 12vw, 112px) 0; text-align: center;">
         <h1 style="font-size: clamp(44px, 10vw, 72px); margin: 0 0 12px;">{{ code }}</h1>
         <p style="max-width: 44ch; margin: 0 auto 24px; font-size: clamp(16px, 2.2vw, 18px);">{{ message }}</p>
         <a class="btn" href="{{ url_for('home') }}">Back to Lumo home</a>

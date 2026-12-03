@@ -2,7 +2,7 @@ const translations = {
     en: {
         pageTitle: "Lumo | Technology for human development",
         topLine: "Technology for human development and education", topNote: "Learning grows stronger together",
-        findSupport: "Find learning support", ourApproach: "Our approach", whatMatters: "What matters",
+        findSupport: "Find learning support", exploreLumo: "Explore Lumo", ourApproach: "Our approach", whatMatters: "What matters",
         getInvolved: "Get involved", joinPilot: "Explore a learning path", heroTag: "Education is a human right—and a path forward",
         heroTitle: "Learning that helps people thrive.", heroDescription: "Lumo brings learners, educators, and communities together with practical, inclusive tools for learning and growth—wherever life happens.",
         heroNote: "Designed around people first: accessible, encouraging, and ready for real life.",
@@ -29,7 +29,7 @@ const translations = {
         visitResource: "Visit resource", saveLink: "Save resource", removeLink: "Remove saved resource",
         globalLabel: "Worldwide", localLabel: "Your device", deleteResource: "Remove this resource",
         resourceRemoved: "Resource removed from this device.",
-        languageNote: "The interface currently supports English, Burmese, Spanish, French, Arabic, and Hindi. More languages can be added.",
+        languageNote: "The interface is available in English and Myanmar.",
         findTutors: "Find tutors", tutorKicker: "Learn together", tutorTitle: "Meet a learning mentor",
         tutorDescription: "Explore example tutor profiles by subject, language, and region.",
         tutorDemoNotice: "These are sample profiles, not real or verified tutors. Session booking is not available in this prototype.",
@@ -47,7 +47,7 @@ const translations = {
     my: {
         pageTitle: "Lumo | လူသားဖွံ့ဖြိုးရေးအတွက် နည်းပညာ",
         topLine: "လူသားဖွံ့ဖြိုးတိုးတက်ရေးနှင့် ပညာရေးအတွက် နည်းပညာ", topNote: "အတူတကွ သင်ယူမှု တိုးတက်စေသည်",
-        findSupport: "သင်ယူမှုအကူအညီ ရှာရန်", ourApproach: "ကျွန်ုပ်တို့၏ ချဉ်းကပ်ပုံ", whatMatters: "အရေးကြီးသောအရာ",
+        findSupport: "သင်ယူမှုအကူအညီ ရှာရန်", exploreLumo: "Lumo ကို လေ့လာရန်", ourApproach: "ကျွန်ုပ်တို့၏ ချဉ်းကပ်ပုံ", whatMatters: "အရေးကြီးသောအရာ",
         getInvolved: "ပါဝင်ရန်", joinPilot: "သင်ယူမှုလမ်းကြောင်းကို ရှာဖွေရန်", heroTag: "ပညာရေးသည် လူတိုင်း၏ အခွင့်အရေးဖြစ်သည်",
         heroTitle: "လူတိုင်း တိုးတက်စေသော သင်ယူမှု။", heroDescription: "Lumo သည် သင်ယူသူများ၊ ပညာပေးသူများနှင့် လူမှုအသိုင်းအဝိုင်းများကို လက်တွေ့ကျပြီး အားလုံးပါဝင်နိုင်သော သင်ယူရေးကိရိယာများဖြင့် ချိတ်ဆက်ပေးသည်။",
         heroNote: "လူကို ဦးစားပေးထားသည်—အသုံးပြုရလွယ်ကူပြီး နေ့စဉ်ဘဝအတွက် အားပေးကူညီသည်။", discoverApproach: "ကျွန်ုပ်တို့၏ ချဉ်းကပ်ပုံကို ကြည့်ရန်",
@@ -75,7 +75,7 @@ const translations = {
         visitResource: "အရင်းအမြစ်သို့ သွားရန်", saveLink: "သိမ်းရန်", removeLink: "သိမ်းဆည်းမှု ဖယ်ရှားရန်",
         globalLabel: "ကမ္ဘာတစ်ဝန်း", localLabel: "သင့်စက်", deleteResource: "ဤအရင်းအမြစ်ကို ဖယ်ရှားရန်",
         resourceRemoved: "ဤစက်မှ အရင်းအမြစ်ကို ဖယ်ရှားပြီးပါပြီ။",
-        languageNote: "လက်ရှိတွင် အင်္ဂလိပ်၊ မြန်မာ၊ စပိန်၊ ပြင်သစ်၊ အာရဗီနှင့် ဟိန္ဒီဘာသာများကို ပံ့ပိုးထားသည်။ နောက်ထပ်ဘာသာစကားများ ထည့်နိုင်ပါသည်။",
+        languageNote: "လက်ရှိတွင် အင်္ဂလိပ်နှင့် မြန်မာဘာသာစကားများကိုသာ ပံ့ပိုးထားပါသည်။",
         findTutors: "ကျူရှင်ဆရာ ရှာရန်", tutorKicker: "အတူတကွ သင်ယူရန်", tutorTitle: "သင်ယူရေး လမ်းညွှန်ဆရာများ",
         tutorDescription: "ဘာသာရပ်၊ ဘာသာစကားနှင့် ဒေသအလိုက် နမူနာပရိုဖိုင်များကို ကြည့်ပါ။",
         tutorDemoNotice: "ဤပရိုဖိုင်များသည် နမူနာများသာဖြစ်ပြီး အမှန်တကယ် သို့မဟုတ် အတည်ပြုထားသော ဆရာများ မဟုတ်ပါ။",
@@ -93,7 +93,7 @@ const translations = {
     es: {
         pageTitle: "Lumo | Tecnología para el desarrollo humano",
         topLine: "Tecnología para el desarrollo humano y la educación", topNote: "Aprendemos mejor en comunidad",
-        findSupport: "Buscar apoyo educativo", ourApproach: "Nuestro enfoque", whatMatters: "Lo importante",
+        findSupport: "Buscar apoyo educativo", exploreLumo: "Explora Lumo", ourApproach: "Nuestro enfoque", whatMatters: "Lo importante",
         getInvolved: "Participa", joinPilot: "Explora una ruta de aprendizaje", heroTag: "La educación es un derecho y un camino hacia adelante",
         heroTitle: "Aprender para crecer.", heroDescription: "Lumo conecta a estudiantes, educadores y comunidades con herramientas prácticas e inclusivas para aprender y crecer, dondequiera que estén.",
         heroNote: "Diseñado para las personas: accesible, alentador y útil para la vida real.", discoverApproach: "Conoce nuestro enfoque",
@@ -138,7 +138,7 @@ const translations = {
     fr: {
         pageTitle: "Lumo | Technologie pour le développement humain",
         topLine: "La technologie au service du développement humain et de l’éducation", topNote: "Apprendre ensemble, grandir ensemble",
-        findSupport: "Trouver du soutien", ourApproach: "Notre approche", whatMatters: "Nos priorités",
+        findSupport: "Trouver du soutien", exploreLumo: "Découvrir Lumo", ourApproach: "Notre approche", whatMatters: "Nos priorités",
         getInvolved: "Participer", joinPilot: "Explorer un parcours d’apprentissage", heroTag: "L’éducation est un droit humain et un chemin vers l’avenir",
         heroTitle: "Apprendre pour s’épanouir.", heroDescription: "Lumo relie les apprenants, les éducateurs et les communautés grâce à des outils pratiques et inclusifs, où que la vie les mène.",
         heroNote: "Pensé pour les personnes : accessible, encourageant et adapté à la vie réelle.", discoverApproach: "Découvrir notre approche",
@@ -183,7 +183,7 @@ const translations = {
     ar: {
         pageTitle: "لومو | التكنولوجيا من أجل التنمية البشرية",
         topLine: "التكنولوجيا من أجل التنمية البشرية والتعليم", topNote: "نتعلم معًا وننمو معًا",
-        findSupport: "ابحث عن دعم تعليمي", ourApproach: "نهجنا", whatMatters: "ما يهم",
+        findSupport: "ابحث عن دعم تعليمي", exploreLumo: "اكتشف Lumo", ourApproach: "نهجنا", whatMatters: "ما يهم",
         getInvolved: "شارك معنا", joinPilot: "استكشف مسارًا للتعلّم", heroTag: "التعليم حق إنساني وطريق نحو المستقبل",
         heroTitle: "تعلّم يساعد الجميع على التقدم.", heroDescription: "يجمع Lumo المتعلمين والمعلمين والمجتمعات من خلال أدوات عملية وشاملة للتعلم والنمو أينما كانوا.",
         heroNote: "مصمم للناس أولًا: سهل الوصول ومشجع وملائم للحياة اليومية.", discoverApproach: "اكتشف نهجنا",
@@ -228,7 +228,7 @@ const translations = {
     hi: {
         pageTitle: "Lumo | मानव विकास के लिए प्रौद्योगिकी",
         topLine: "मानव विकास और शिक्षा के लिए प्रौद्योगिकी", topNote: "साथ मिलकर सीखें और आगे बढ़ें",
-        findSupport: "शिक्षा सहायता खोजें", ourApproach: "हमारा दृष्टिकोण", whatMatters: "महत्वपूर्ण बातें",
+        findSupport: "शिक्षा सहायता खोजें", exploreLumo: "Lumo देखें", ourApproach: "हमारा दृष्टिकोण", whatMatters: "महत्वपूर्ण बातें",
         getInvolved: "जुड़ें", joinPilot: "सीखने का रास्ता देखें", heroTag: "शिक्षा एक मानव अधिकार और आगे बढ़ने का मार्ग है",
         heroTitle: "सीखें और बेहतर भविष्य बनाएं।", heroDescription: "Lumo शिक्षार्थियों, शिक्षकों और समुदायों को व्यावहारिक, समावेशी सीखने के साधनों से जोड़ता है।",
         heroNote: "लोगों को ध्यान में रखकर बनाया गया: सुलभ, प्रेरक और रोज़मर्रा के जीवन के लिए उपयोगी।", discoverApproach: "हमारा दृष्टिकोण जानें",
@@ -305,6 +305,7 @@ const pageTranslations = {
         joinKicker: "Build with us", joinTitle: "Help shape a future where everyone can learn",
         joinDescription: "Join learners, teachers, and community mentors exploring a more inclusive way to grow.",
         footerLabel: "© 2026 Lumo · Human-centered learning prototype", backHome: "Back to Lumo home",
+        footerContact: "Contact Lumo",
         directorySource: "Lumo directory",
         regionAfrica: "Africa", regionAsia: "Asia", regionEurope: "Europe",
         regionNorthAmerica: "North America", regionSouthAmerica: "South America", regionOceania: "Oceania",
@@ -343,6 +344,7 @@ const pageTranslations = {
         joinKicker: "အတူတကွ တည်ဆောက်ရန်", joinTitle: "လူတိုင်း သင်ယူနိုင်သော အနာဂတ်ကို ပုံဖော်ကူညီပါ",
         joinDescription: "အားလုံးပါဝင်နိုင်သော တိုးတက်မှုလမ်းကြောင်းကို ရှာဖွေနေသော သင်ယူသူ၊ ဆရာနှင့် လမ်းညွှန်များနှင့် ပူးပေါင်းပါ။",
         footerLabel: "© 2026 Lumo · လူသားဗဟိုပြု သင်ယူရေး နမူနာ", backHome: "Lumo ပင်မစာမျက်နှာသို့",
+        footerContact: "Lumo ကို ဆက်သွယ်ရန်",
         directorySource: "Lumo အရင်းအမြစ်စာရင်း",
         regionAfrica: "အာဖရိက", regionAsia: "အာရှ", regionEurope: "ဥရောပ",
         regionNorthAmerica: "မြောက်အမေရိက", regionSouthAmerica: "တောင်အမေရိက", regionOceania: "အိုရှန်းနီးယား",
@@ -960,7 +962,9 @@ function translate(key) {
 
 function setStudyFeedback(key) {
     studyFeedbackKey = key;
-    studyFeedback.textContent = key ? translate(key) : "";
+    if (studyFeedback) {
+        studyFeedback.textContent = key ? translate(key) : "";
+    }
 }
 
 function currentWeekId() {
@@ -994,6 +998,9 @@ function updateStudyTasks(nextTasks) {
 }
 
 function renderStudyPlan() {
+    if (!studyProgress || !studyProgressText || !studyTaskList) {
+        return;
+    }
     const completedTasks = studyTasks.filter((task) => task.done && task.completedWeek === currentWeekId());
     const completedMinutes = completedTasks.reduce((total, task) => total + task.minutes, 0);
     studyProgress.max = weeklyGoalMinutes;
@@ -1050,6 +1057,9 @@ function renderStudyPlan() {
 }
 
 function updateTimerDisplay() {
+    if (!timerDisplay || !timerStatus || !timerStartButton || !timerPauseButton || !timerLength) {
+        return;
+    }
     const minutes = Math.floor(timerSecondsLeft / 60);
     const seconds = timerSecondsLeft % 60;
     timerDisplay.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
@@ -1066,6 +1076,9 @@ function updateTimerDisplay() {
 }
 
 function resetTimer() {
+    if (!timerLength) {
+        return;
+    }
     if (timerInterval !== null) {
         window.clearInterval(timerInterval);
         timerInterval = null;
@@ -1091,7 +1104,7 @@ function isHttpUrl(value) {
 }
 
 function applyLanguage(language) {
-    currentLanguage = translations[language] ? language : "en";
+    currentLanguage = ["en", "my"].includes(language) && translations[language] ? language : "en";
     const isRtl = currentLanguage === "ar";
     document.documentElement.lang = currentLanguage;
     document.documentElement.dir = isRtl ? "rtl" : "ltr";
@@ -1123,7 +1136,7 @@ function applyLanguage(language) {
     renderTutors();
     renderStudyPlan();
     updateTimerDisplay();
-    if (studyFeedbackKey) {
+    if (studyFeedbackKey && studyFeedback) {
         studyFeedback.textContent = translate(studyFeedbackKey);
     }
     writeLocalStorage(storageKeys.language, currentLanguage);
@@ -1261,6 +1274,10 @@ function createTutorCard(tutor) {
 }
 
 function renderTutors() {
+    if (!tutorGrid || !reviewForm) {
+        return;
+    }
+
     const selectedTutor = reviewForm.elements.tutor.value;
     tutorGrid.replaceChildren(...tutorProfiles.map(createTutorCard));
     const tutorSelect = reviewForm.elements.tutor;
@@ -1415,38 +1432,41 @@ suggestForm.addEventListener("submit", (event) => {
     renderResources();
 });
 
-reviewForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const formData = new FormData(reviewForm);
-    const tutorId = String(formData.get("tutor") || "");
-    const rating = Number(formData.get("rating"));
-    const text = String(formData.get("review") || "").trim();
+if (reviewForm) {
+    reviewForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(reviewForm);
+        const tutorId = String(formData.get("tutor") || "");
+        const rating = Number(formData.get("rating"));
+        const text = String(formData.get("review") || "").trim();
 
-    if (!tutorProfiles.some((tutor) => tutor.id === tutorId) ||
-        !Number.isInteger(rating) || rating < 1 || rating > 5 || !text) {
-        reviewFeedback.textContent = translate("reviewInvalid");
-        return;
-    }
+        if (!tutorProfiles.some((tutor) => tutor.id === tutorId) ||
+            !Number.isInteger(rating) || rating < 1 || rating > 5 || !text) {
+            reviewFeedback.textContent = translate("reviewInvalid");
+            return;
+        }
 
-    const review = {
-        id: `review-${Date.now()}`,
-        tutorId,
-        rating,
-        name: String(formData.get("name") || "").trim(),
-        text
-    };
-    const updatedReviews = [...tutorReviews, review];
-    if (!writeLocalStorage(storageKeys.reviews, updatedReviews)) {
-        reviewFeedback.textContent = translate("storageError");
-        return;
-    }
+        const review = {
+            id: `review-${Date.now()}`,
+            tutorId,
+            rating,
+            name: String(formData.get("name") || "").trim(),
+            text
+        };
+        const updatedReviews = [...tutorReviews, review];
+        if (!writeLocalStorage(storageKeys.reviews, updatedReviews)) {
+            reviewFeedback.textContent = translate("storageError");
+            return;
+        }
 
-    tutorReviews = updatedReviews;
-    reviewForm.reset();
-    reviewFeedback.textContent = translate("reviewSaved");
-    renderTutors();
-});
+        tutorReviews = updatedReviews;
+        reviewForm.reset();
+        reviewFeedback.textContent = translate("reviewSaved");
+        renderTutors();
+    });
+}
 
+if (studyTaskForm && weeklyGoalInput && studyTaskList && studyProgress && studyProgressText && studyFeedback) {
 studyTaskForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const formData = new FormData(studyTaskForm);
@@ -1488,7 +1508,9 @@ weeklyGoalInput.addEventListener("change", () => {
     renderStudyPlan();
     setStudyFeedback("");
 });
+}
 
+if (timerStartButton && timerPauseButton && timerResetButton && timerLength && timerDisplay && timerStatus) {
 timerStartButton.addEventListener("click", () => {
     if (timerState === "running") {
         return;
@@ -1523,6 +1545,7 @@ timerPauseButton.addEventListener("click", () => {
 
 timerResetButton.addEventListener("click", resetTimer);
 timerLength.addEventListener("change", resetTimer);
+}
 
 languagePicker.addEventListener("change", () => {
     applyLanguage(languagePicker.value);
@@ -1565,6 +1588,10 @@ weeklyGoalMinutes = storedStudyPlan && Number.isInteger(storedStudyPlan.weeklyGo
     storedStudyPlan.weeklyGoalMinutes >= 30 && storedStudyPlan.weeklyGoalMinutes <= 2000
     ? storedStudyPlan.weeklyGoalMinutes
     : 180;
-weeklyGoalInput.value = String(weeklyGoalMinutes);
-timerSecondsLeft = Number(timerLength.value) * 60;
+if (weeklyGoalInput) {
+    weeklyGoalInput.value = String(weeklyGoalMinutes);
+}
+if (timerLength) {
+    timerSecondsLeft = Number(timerLength.value) * 60;
+}
 applyLanguage(storedLanguage);

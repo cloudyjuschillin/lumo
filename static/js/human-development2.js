@@ -104,7 +104,7 @@
       resourceRegion: "Region",
       saveResource: "Save resource",
       directoryNote: "External resources are independently managed. Check language, access, and availability for your location.",
-      languageNote: "The interface currently supports English, Burmese, Spanish, French, Arabic, and Hindi. More languages can be added.",
+      languageNote: "The interface is available in English and Myanmar.",
       tutorKicker: "Learn together",
       tutorTitle: "Meet a learning mentor",
       tutorDescription: "Explore example tutor profiles by subject, language, and region.",
@@ -154,7 +154,8 @@
       joinTitle: "Help shape a future where everyone can learn",
       joinDescription: "Join learners, teachers, and community mentors exploring a more inclusive way to grow.",
       footerLabel: "© 2026 Lumo · Human-centered learning prototype",
-      backHome: "Back to Lumo home"
+      backHome: "Back to Lumo home",
+      footerContact: "Contact Lumo"
     },
     my: {
       pageTitle: "Lumo | လူသားဘဝဖွံ့ဖြိုးတိုးတက်ရေး နည်းပညာ",
@@ -242,7 +243,7 @@
       resourceRegion: "ဒေသ",
       saveResource: "အရင်းအမြစ် သိမ်းဆည်းမည်",
       directoryNote: "ပြင်ပအရင်းအမြစ်များကို သီးခြားစီမံခန့်ခွဲထားပါသည်။ သင့်ဒေသအတွက် အသုံးပြုနိုင်မှုနှင့် ဘာသာစကားကို စစ်ဆေးပါ။",
-      languageNote: "လက်ရှိတွင် အင်္ဂလိပ်၊ မြန်မာ၊ စပိန်၊ ပြင်သစ်၊ အာရဗီနှင့် ဟိန္ဒီ ဘာသာစကားများကို ပံ့ပိုးပေးထားပါသည်။",
+      languageNote: "လက်ရှိတွင် အင်္ဂလိပ်နှင့် မြန်မာဘာသာစကားများကိုသာ ပံ့ပိုးထားပါသည်။",
       tutorKicker: "အတူတကွ သင်ယူပါ",
       tutorTitle: "လမ်းညွှန်ဆရာများနှင့် တွေ့ဆုံပါ",
       tutorDescription: "ဘာသာရပ်၊ ဘာသာစကားနှင့် ဒေသအလိုက် နမူနာဆရာများ၏ အချက်အလက်များကို လေ့လာပါ။",
@@ -292,7 +293,8 @@
       joinTitle: "လူတိုင်း သင်ယူနိုင်မည့် အနာဂတ်ကို ဖန်တီးရာတွင် ကူညီပါ",
       joinDescription: "ပိုမိုလွှမ်းခြုံနိုင်သော နည်းလမ်းကို စူးစမ်းရှာဖွေနေသည့် သင်ယူသူများ၊ ဆရာများနှင့်အတူ ပါဝင်လိုက်ပါ။",
       footerLabel: "© ၂၀၂၆ Lumo · လူသားဗဟိုပြု သင်ယူမှု ရှေ့ပြေးပုံစံ",
-      backHome: "Lumo ပင်မသို့ ပြန်သွားရန်"
+      backHome: "Lumo ပင်မသို့ ပြန်သွားရန်",
+      footerContact: "Lumo ကို ဆက်သွယ်ရန်"
     },
     es: {
       pageTitle: "Lumo | Tecnología para el desarrollo humano",
@@ -572,7 +574,7 @@
   let currentLanguage = 'en';
 
   function setLanguage(lang) {
-    currentLanguage = I18N_TRANSLATIONS[lang] ? lang : 'en';
+    currentLanguage = ['en', 'my'].includes(lang) && I18N_TRANSLATIONS[lang] ? lang : 'en';
     document.documentElement.lang = currentLanguage;
     document.documentElement.setAttribute('dir', currentLanguage === 'ar' ? 'rtl' : 'ltr');
     const languagePicker = document.getElementById('language-picker');
