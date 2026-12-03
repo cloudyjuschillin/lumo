@@ -243,6 +243,11 @@ body.human-development {
     transition: color .18s ease;
 }
 
+.human-development nav ul a,
+.human-development .nav-actions .nav-cta-desktop {
+    white-space: nowrap;
+}
+
 .human-development nav ul a:hover {
     color: #527733;
     text-decoration: none;
@@ -274,7 +279,8 @@ body.human-development {
 .human-development .hero h1 {
     max-width: 12ch;
     font-size: clamp(44px, 6vw, 72px);
-    letter-spacing: -.045em;
+    line-height: 1.15;
+    letter-spacing: -.02em;
 }
 
 .human-development .hero-copy>p:not(.hero-note) {
@@ -286,6 +292,16 @@ body.human-development {
 .human-development .hero .btn {
     color: #2b2100;
     box-shadow: 0 8px 20px rgba(0, 0, 0, .14);
+}
+
+.human-development .hero .hero-find-tutors {
+    min-height: 48px;
+    padding: 14px 28px;
+    font-size: 18px;
+}
+
+.human-development .hero-description {
+    margin: 22px 0 26px;
 }
 
 .human-development .hero .text-link {
@@ -428,6 +444,12 @@ body.human-development {
         font-size: 16px;
     }
 
+    .human-development .hero .hero-find-tutors {
+        min-height: 48px;
+        padding: 14px 28px;
+        font-size: 16px;
+    }
+
     .human-development .pills {
         height: 290px;
     }
@@ -468,6 +490,27 @@ body.human-development {
     display: flex;
     align-items: center;
     gap: 12px;
+}
+
+@media (min-width: 961px) and (max-width: 1200px) {
+    .human-development nav {
+        gap: 8px;
+    }
+
+    .human-development nav ul {
+        flex-wrap: nowrap;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .human-development .nav-actions {
+        gap: 8px;
+    }
+
+    .human-development .nav-actions .nav-cta-desktop {
+        padding-inline: 10px;
+        font-size: 12px;
+    }
 }
 
 .human-development .language-picker select {

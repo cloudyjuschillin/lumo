@@ -1003,7 +1003,11 @@ body.lumo-explore {
     letter-spacing: -.035em;
 }
 
-.human-development .hero h1,
+.human-development .hero h1 {
+    line-height: 1.15;
+    letter-spacing: -.02em;
+}
+
 .lumo-explore .hero h1 {
     line-height: 1.04;
 }
