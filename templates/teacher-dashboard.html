@@ -29,10 +29,13 @@
                 <a href="#resources"><span aria-hidden="true">▤</span><span>Resources</span></a>
             </nav>
 
+            {% set display_name = (current_user.name.split()[0] if current_user and current_user.name else 'Teacher') %}
+            {% set display_initial = display_name[0]|upper %}
+            {% set display_role = (current_user.role if current_user and current_user.role else 'Teacher') %}
             <div class="sidebar-profile-menu">
                 <button class="sidebar-profile" id="sidebar-profile-button" type="button" aria-expanded="false" aria-controls="account-menu">
-                    <span class="profile-avatar" id="sidebar-avatar">T</span>
-                    <span class="profile-meta"><strong id="sidebar-name">Teacher</strong><small>Teacher account</small></span>
+                    <span class="profile-avatar" id="sidebar-avatar">{{ display_initial }}</span>
+                    <span class="profile-meta"><strong id="sidebar-name">{{ display_name }}</strong><small>{{ display_role }} account</small></span>
                     <span class="profile-menu-arrow" aria-hidden="true">⌄</span>
                 </button>
                 <div class="account-menu" id="account-menu" hidden>
@@ -52,15 +55,15 @@
                 </label>
                 <div class="topbar-actions">
                     <button type="button" aria-label="Notifications">♢<span class="notification-dot"></span></button>
-                    <span class="topbar-avatar" id="topbar-avatar">T</span>
+                    <span class="topbar-avatar" id="topbar-avatar">{{ display_initial }}</span>
                 </div>
             </header>
 
             <div class="dashboard-content">
                 <section class="dashboard-heading" id="overview">
                     <div>
-                        <p class="dashboard-eyebrow">TEACHER WORKSPACE</p>
-                        <h1>Good morning, <span id="teacher-name">Teacher</span></h1>
+                        <p class="dashboard-eyebrow">{{ display_role|upper }} WORKSPACE</p>
+                        <h1>Good morning, <span id="teacher-name">{{ display_name }}</span></h1>
                         <p>Here is what is happening in your classes today.</p>
                         <p class="dashboard-preview-note">Sample dashboard preview · Actions are not connected to an account.</p>
                     </div>

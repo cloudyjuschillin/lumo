@@ -134,10 +134,7 @@ def home():
 
 @app.route("/human-development")
 def human_development():
-    return render_template(
-        "human-development.html",
-        tutor_contact_email=os.getenv("LUMO_TUTOR_CONTACT_EMAIL", "").strip(),
-    )
+    return redirect(url_for("home", **request.args), 301)
 
 @app.route("/teacher-dashboard")
 def teacher_dashboard():
@@ -155,15 +152,21 @@ def tutors():
         tutor_contact_email=os.getenv("LUMO_TUTOR_CONTACT_EMAIL", "").strip(),
     )
 
-DB_PATH = os.getenv("SIGNUP_DB_PATH") or os.path.join(app.root_path, "lumo.db")
+app.config["DB_PATH"] = os.getenv("SIGNUP_DB_PATH") or os.path.join(app.root_path, "lumo.db")
 VALID_ROLES = {"Learner", "Teacher", "Mentor"}
 VALID_INTERESTS = {"digital", "learning", "educators", "wellbeing"}
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
+def get_db(path=None):
+    """Open a SQLite connection configured with Row factory."""
+    conn = sqlite3.connect(path or app.config["DB_PATH"])
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
 def init_db():
     """Create or migrate the local SQLite signups table."""
-    global DB_PATH
     schema = """
         CREATE TABLE IF NOT EXISTS signups (
             id TEXT PRIMARY KEY,
@@ -177,18 +180,19 @@ def init_db():
     """
 
     def _apply(path):
-        with closing(sqlite3.connect(path)) as conn:
+        with closing(get_db(path)) as conn:
             conn.execute(schema)
-            cols = {row[1] for row in conn.execute("PRAGMA table_info(signups)").fetchall()}
+            cols = {row["name"] for row in conn.execute("PRAGMA table_info(signups)").fetchall()}
             if "password_hash" not in cols:
                 conn.execute("ALTER TABLE signups ADD COLUMN password_hash TEXT NOT NULL DEFAULT ''")
             conn.commit()
 
     try:
-        _apply(DB_PATH)
+        _apply(app.config["DB_PATH"])
     except sqlite3.OperationalError:
-        DB_PATH = os.path.join(tempfile.gettempdir(), "lumo.db")
-        _apply(DB_PATH)
+        fallback_path = os.path.join(tempfile.gettempdir(), "lumo.db")
+        app.config["DB_PATH"] = fallback_path
+        _apply(fallback_path)
 
 
 init_db()
@@ -235,7 +239,7 @@ def signup():
     created_at = datetime.now(timezone.utc).isoformat()
     password_hash = generate_password_hash(password)
     try:
-        with closing(sqlite3.connect(DB_PATH)) as conn:
+        with closing(get_db()) as conn:
             conn.execute(
                 "INSERT INTO signups (id, name, email, password_hash, role, interest, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 (profile_id, name, email, password_hash, role, interest, created_at),
@@ -280,8 +284,7 @@ def login():
     if not email or not password:
         return auth_error("Please enter your email and password.", 400)
 
-    with closing(sqlite3.connect(DB_PATH)) as conn:
-        conn.row_factory = sqlite3.Row
+    with closing(get_db()) as conn:
         row = conn.execute(
             "SELECT id, name, email, password_hash, role, interest FROM signups WHERE email = ?",
             (email,),
@@ -353,7 +356,12 @@ ERROR_MESSAGES = {
 
 
 def error_response(code, message):
-    if request.path.startswith("/chat"):
+    if (
+        request.path.startswith("/chat")
+        or request.path.startswith("/api/")
+        or request.is_json
+        or request.accept_mimetypes.best == "application/json"
+    ):
         return jsonify({"error": message}), code
     try:
         return render_template("error.html", code=code, message=message), code
@@ -500,7 +508,7 @@ def chat():
                     yield text
                 chunk = next(stream, None)
         except Exception as e:
-            print(f"OpenAI stream error: {e}")
+            app.logger.error("AI stream error: %s", e)
             yield ERROR_MARKER + friendly_error(e)[0]
             return
 
