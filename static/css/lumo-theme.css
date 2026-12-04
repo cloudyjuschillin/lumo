@@ -1214,6 +1214,253 @@ body.human-development :target {
     }
 }
 
+.human-development .language-picker,
+.lumo-explore .language-picker {
+    position: relative;
+    z-index: 20;
+    flex: 0 0 auto;
+}
+
+.human-development .language-picker select[hidden],
+.lumo-explore .language-picker select[hidden] {
+    display: none !important;
+}
+
+.human-development .language-picker-trigger,
+.lumo-explore .language-picker-trigger {
+    display: inline-flex;
+    width: 136px;
+    min-height: 44px;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--lumo-line);
+    border-radius: 999px;
+    padding: 0 13px;
+    color: var(--lumo-navy);
+    background: linear-gradient(135deg, #fff, #f8faff);
+    box-shadow: 0 5px 16px rgb(29 44 76 / 8%);
+    cursor: pointer;
+    font: 750 13px "Nunito", "Segoe UI", Arial, sans-serif;
+    text-align: start;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.human-development .language-picker-trigger:hover,
+.lumo-explore .language-picker-trigger:hover {
+    transform: translateY(-2px);
+    border-color: var(--lumo-honey-dark);
+    box-shadow: 0 9px 20px rgb(29 44 76 / 13%);
+}
+
+.human-development .language-picker-trigger:focus-visible,
+.lumo-explore .language-picker-trigger:focus-visible {
+    border-color: var(--lumo-honey-dark);
+    outline: 3px solid rgb(239 201 106 / 36%);
+    outline-offset: 2px;
+}
+
+.human-development .language-picker-value,
+.lumo-explore .language-picker-value {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.human-development .language-picker-globe,
+.lumo-explore .language-picker-globe {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    border: 1.5px solid var(--lumo-electric-deep);
+    border-radius: 50%;
+}
+
+.human-development .language-picker-globe::before,
+.lumo-explore .language-picker-globe::before {
+    position: absolute;
+    inset: 1px 3px;
+    border-right: 1px solid var(--lumo-electric-deep);
+    border-left: 1px solid var(--lumo-electric-deep);
+    border-radius: 50%;
+    content: "";
+}
+
+.human-development .language-picker-globe::after,
+.lumo-explore .language-picker-globe::after {
+    position: absolute;
+    inset-inline: 0;
+    top: 6px;
+    border-top: 1px solid var(--lumo-electric-deep);
+    content: "";
+}
+
+.human-development .language-picker-chevron,
+.lumo-explore .language-picker-chevron {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform .2s ease;
+}
+
+.human-development .language-picker-trigger[aria-expanded="true"] .language-picker-chevron,
+.lumo-explore .language-picker-trigger[aria-expanded="true"] .language-picker-chevron {
+    transform: translateY(2px) rotate(225deg);
+}
+
+.human-development .language-picker-menu,
+.lumo-explore .language-picker-menu {
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    display: grid;
+    width: max-content;
+    min-width: 100%;
+    max-width: min(240px, calc(100vw - 32px));
+    max-height: min(320px, 60vh);
+    gap: 3px;
+    overflow-y: auto;
+    border: 1px solid rgb(29 44 76 / 10%);
+    border-radius: 16px;
+    padding: 7px;
+    background: #fff;
+    box-shadow: 0 16px 38px rgb(29 44 76 / 18%);
+    transform-origin: top center;
+}
+
+.human-development .language-picker-menu[hidden],
+.lumo-explore .language-picker-menu[hidden] {
+    display: none !important;
+}
+
+.human-development .language-picker-menu.is-open,
+.lumo-explore .language-picker-menu.is-open {
+    animation: language-menu-open .2s cubic-bezier(.2, .75, .3, 1) both;
+}
+
+.human-development .language-picker-menu.is-closing,
+.lumo-explore .language-picker-menu.is-closing {
+    animation: language-menu-close .14s ease-in both;
+}
+
+.human-development .language-picker-option,
+.lumo-explore .language-picker-option {
+    display: flex;
+    width: 100%;
+    min-height: 40px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border: 0;
+    border-radius: 10px;
+    padding: 8px 11px;
+    color: var(--lumo-navy);
+    background: transparent;
+    cursor: pointer;
+    font: 650 13px "Nunito", "Segoe UI", Arial, sans-serif;
+    line-height: 1.35;
+    text-align: start;
+    transition: color .16s ease, background-color .16s ease;
+}
+
+.human-development .language-picker-option[data-language-value="my"],
+.lumo-explore .language-picker-option[data-language-value="my"] {
+    font-family: "Myanmar Text", "Noto Sans Myanmar", system-ui, sans-serif;
+}
+
+.human-development .language-picker-option:hover,
+.human-development .language-picker-option:focus-visible,
+.lumo-explore .language-picker-option:hover,
+.lumo-explore .language-picker-option:focus-visible {
+    outline: none;
+    color: var(--lumo-electric-deep);
+    background: var(--lumo-pastel-blue);
+}
+
+.human-development .language-picker-option.is-selected,
+.lumo-explore .language-picker-option.is-selected {
+    color: var(--lumo-electric-deep);
+    background: linear-gradient(100deg, rgb(239 201 106 / 22%), rgb(237 242 249 / 75%));
+    font-weight: 800;
+}
+
+.human-development .language-picker-option.is-selected::after,
+.lumo-explore .language-picker-option.is-selected::after {
+    color: var(--lumo-electric-deep);
+    content: "✓";
+    font-size: 12px;
+}
+
+@keyframes language-menu-open {
+    from {
+        opacity: 0;
+        transform: translateY(-7px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes language-menu-close {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-4px) scale(.98);
+    }
+}
+
+@media (max-width: 700px) {
+    .human-development .language-picker-trigger,
+    .lumo-explore .language-picker-trigger {
+        width: 108px;
+        min-height: 44px;
+        gap: 7px;
+        padding-inline: 9px;
+        font-size: 12px;
+    }
+
+    .human-development .language-picker-menu,
+    .lumo-explore .language-picker-menu {
+        max-height: min(280px, 55vh);
+    }
+}
+
+@media (max-width: 380px) {
+    .human-development .language-picker-trigger,
+    .lumo-explore .language-picker-trigger {
+        width: 94px;
+        gap: 6px;
+        padding-inline: 7px;
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .human-development .language-picker-trigger,
+    .lumo-explore .language-picker-trigger,
+    .human-development .language-picker-chevron,
+    .lumo-explore .language-picker-chevron,
+    .human-development .language-picker-option,
+    .lumo-explore .language-picker-option,
+    .human-development .language-picker-menu,
+    .lumo-explore .language-picker-menu {
+        animation: none;
+        transition: none;
+    }
+}
+
 /* Lumo 2026 — a brighter, more distinctive learning studio */
 :root {
     --lumo-navy: #1d2c4c;
