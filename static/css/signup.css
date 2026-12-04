@@ -748,7 +748,14 @@ a {
     }
 
     .form-top {
+        flex-wrap: wrap;
+        gap: 10px;
         justify-content: space-between;
+    }
+
+    .form-content input,
+    .form-content select {
+        font-size: 16px;
     }
 
     .mobile-brand {

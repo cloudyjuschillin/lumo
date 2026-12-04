@@ -40,6 +40,12 @@
     scrollbar-color: #b6c1d2 #f4f6fa;
 }
 
+html,
+body {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
 body {
     color: var(--lumo-navy);
     background: #f7f8fb;
@@ -743,6 +749,35 @@ body.human-development :target {
     }
 }
 
+@media (max-width: 600px) {
+    .human-development .nav-actions .nav-cta-desktop,
+    .lumo-explore .nav-actions .nav-cta-desktop {
+        display: none;
+    }
+
+    .human-development .nav-mobile-cta,
+    .lumo-explore .nav-mobile-cta {
+        display: block;
+        margin-top: 6px;
+    }
+
+    .human-development .nav-mobile-cta .btn,
+    .lumo-explore .nav-mobile-cta .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .human-development .language-picker select,
+    .lumo-explore .language-picker select {
+        width: 94px;
+        max-width: 94px;
+        padding-inline: 8px 24px;
+        font-size: 12px;
+    }
+}
+
 .lumo-explore {
     --blue: var(--lumo-navy);
     --blue-dark: #101c34;
@@ -1358,6 +1393,8 @@ body :is(a, button, input, select, textarea):focus-visible {
 .human-development .hero .tag,
 .lumo-explore .hero .tag {
     display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
     align-items: center;
     border: 1px solid rgb(29 44 76 / 16%);
     border-radius: 999px;
@@ -1368,6 +1405,7 @@ body :is(a, button, input, select, textarea):focus-visible {
     font-size: 12px;
     font-weight: 800;
     letter-spacing: .055em;
+    line-height: 1.35;
 }
 
 .human-development .hero h1,
@@ -1554,6 +1592,15 @@ body :is(a, button, input, select, textarea):focus-visible {
     background: #fff;
 }
 
+.human-development .section-separator {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    border: 0;
+    background: linear-gradient(90deg, transparent, var(--lumo-line) 12%, var(--lumo-honey) 50%, var(--lumo-line) 88%, transparent);
+}
+
 .human-development .student-toolkit,
 .human-development .resource-finder,
 .human-development .about,
@@ -1732,6 +1779,11 @@ body :is(a, button, input, select, textarea):focus-visible {
         text-align: center;
     }
 
+    .human-development .top .wrap span:last-child,
+    .lumo-explore .top .wrap span:last-child {
+        display: none;
+    }
+
     .human-development nav,
     .lumo-explore nav {
         min-height: 66px;
@@ -1740,14 +1792,21 @@ body :is(a, button, input, select, textarea):focus-visible {
     .human-development .hero .wrap,
     .lumo-explore .hero .wrap {
         gap: 28px;
-        padding-block: 44px 52px;
+        padding-block: 40px 48px;
     }
 
     .human-development .hero h1,
     .lumo-explore .hero h1 {
-        max-width: 13ch;
-        font-size: clamp(42px, 12vw, 58px);
-        letter-spacing: -.065em;
+        max-width: 100%;
+        font-size: clamp(32px, 9.5vw, 52px);
+        letter-spacing: -.05em;
+        overflow-wrap: break-word;
+    }
+
+    .human-development .pills,
+    .lumo-explore .hero-art {
+        max-width: 100%;
+        overflow: hidden;
     }
 
     .human-development .pills {

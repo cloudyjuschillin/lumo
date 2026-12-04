@@ -224,6 +224,7 @@ button, input, select { font: inherit; }
 
 .tutor-rating-summary {
     display: flex;
+    flex-wrap: wrap;
     min-height: 28px;
     align-items: center;
     gap: 8px;
@@ -352,8 +353,8 @@ button, input, select { font: inherit; }
     top: 14px;
     right: 16px;
     display: grid;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     place-items: center;
     border: 1px solid #d5b45f;
     border-radius: 50%;
@@ -486,8 +487,8 @@ button, input, select { font: inherit; }
 
 .star-choice-options label {
     display: grid;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     place-items: center;
     border: 1px solid rgb(213 180 95 / 42%);
     border-radius: 10px;
@@ -561,18 +562,23 @@ button, input, select { font: inherit; }
 }
 
 @media (max-width: 560px) {
-    .directory-header { height: auto; min-height: 64px; flex-wrap: wrap; gap: 8px; padding: 10px 18px; }
+    .directory-header { height: auto; min-height: 64px; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
     .directory-header-actions { width: 100%; justify-content: space-between; gap: 10px; }
     .directory-header-actions .language-picker select { width: 116px; }
-    .directory-content { width: calc(100% - 36px); padding-top: 40px; }
+    .directory-content { width: calc(100% - 32px); padding-top: 28px; }
     .directory-tools { flex-direction: column; }
-    .subject-filter select { width: 100%; max-width: none; }
+    .subject-filter select { width: 100%; max-width: none; font-size: 16px; }
+    .tutor-search input { font-size: 16px; }
     .tutor-grid { grid-template-columns: 1fr; }
     .tutor-bio { min-height: 0; }
+    .profile-dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+    .profile-poster { padding: 54px 16px 20px; }
     .poster-hero, .poster-content { grid-template-columns: 1fr; }
     .poster-portrait { order: -1; min-height: 170px; }
     .poster-avatar { width: 82px; height: 82px; font-size: 23px; }
-    .directory-footer { flex-direction: column; padding: 18px; }
+    .review-submit { width: 100%; justify-self: stretch; text-align: center; }
+    .tutor-review-form textarea { font-size: 16px; }
+    .directory-footer { flex-direction: column; padding: 18px 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

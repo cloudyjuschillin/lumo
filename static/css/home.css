@@ -1408,10 +1408,11 @@ footer .wrap {
     .mentor-tiles {
         min-height: 180px;
         gap: 10px;
+        flex-wrap: wrap;
     }
 
     .mentor-tile {
-        width: 105px;
+        width: clamp(86px, 26vw, 105px);
         height: 138px;
     }
 
@@ -1490,7 +1491,12 @@ footer .wrap {
 
     .hero-actions {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
     }
 
     .floating-note {

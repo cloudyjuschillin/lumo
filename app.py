@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import time
@@ -21,21 +22,48 @@ app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
 
 ALLOWED_IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp"}
 # MODEL_NAME = os.getenv("MODEL_NAME", "gpt-4o-mini")
-MODEL_NAME = os.getenv("MODEL_NAME", "openai/gpt-oss-120b")
+MODEL_NAME = os.getenv("MODEL_NAME", "").strip()
 SYSTEM_PROMPT = "You are a helpful Lumo learning assistant. Keep answers clear and concise."
 ERROR_MARKER = "[[ERROR]]"
 MAX_HISTORY_MESSAGES = 12
-
-# client = OpenAI()
-
-
-client = OpenAI(
-    api_key=os.getenv("GROQ_API_KEY"),
-    base_url="https://api.groq.com/openai/v1",
-)
+IS_VERCEL = bool(os.getenv("VERCEL"))
 
 HISTORY = {}
-RETRY_DELAYS = (0.5, 1, 2)
+RETRY_DELAYS = (0.5, 1) if IS_VERCEL else (0.5, 1, 2)
+
+
+def get_ai_client():
+    """Return (OpenAI client, model_name) for the first configured provider, or (None, None)."""
+    groq_key = os.getenv("GROQ_API_KEY", "").strip()
+    if groq_key:
+        return (
+            OpenAI(
+                api_key=groq_key,
+                base_url="https://api.groq.com/openai/v1",
+                timeout=25.0,
+            ),
+            MODEL_NAME or "openai/gpt-oss-120b",
+        )
+
+    openai_key = os.getenv("OPENAI_API_KEY", "").strip()
+    if openai_key:
+        return (
+            OpenAI(api_key=openai_key, timeout=25.0),
+            MODEL_NAME or "gpt-4o-mini",
+        )
+
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if gemini_key:
+        return (
+            OpenAI(
+                api_key=gemini_key,
+                base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+                timeout=25.0,
+            ),
+            MODEL_NAME or "gemini-2.5-flash",
+        )
+
+    return None, None
 
 
 def get_sid():
@@ -50,23 +78,41 @@ def is_busy_error(e):
     return status in (429, 503) or "overloaded" in text or "server_error" in text
 
 
-def open_stream(messages):
+def call_with_retry(fn):
     delays = list(RETRY_DELAYS) + [None]
     attempt = 0
     while True:
         try:
-            stream = client.chat.completions.create(
-                model=MODEL_NAME,
-                messages=messages,
-                stream=True,
-            )
-            return stream, next(stream, None)
+            return fn()
         except Exception as e:
             delay = delays[attempt]
             attempt += 1
             if delay is None or not is_busy_error(e):
                 raise
             time.sleep(delay)
+
+
+def open_stream(client, model_name, messages):
+    def _create():
+        stream = client.chat.completions.create(
+            model=model_name,
+            messages=messages,
+            stream=True,
+        )
+        return stream, next(stream, None)
+
+    return call_with_retry(_create)
+
+
+def complete_chat(client, model_name, messages):
+    def _create():
+        return client.chat.completions.create(
+            model=model_name,
+            messages=messages,
+            stream=False,
+        )
+
+    return call_with_retry(_create)
 
 
 def friendly_error(e):
@@ -379,8 +425,32 @@ def handle_exception(e):
     return error_response(500, ERROR_MESSAGES[500])
 
 
+def parse_client_history(raw_history, fallback):
+    if not raw_history:
+        return list(fallback)
+    try:
+        parsed = json.loads(raw_history)
+    except (ValueError, TypeError):
+        return list(fallback)
+    if not isinstance(parsed, list):
+        return list(fallback)
+    cleaned = []
+    for item in parsed:
+        if not isinstance(item, dict):
+            continue
+        role = item.get("role")
+        content = item.get("content")
+        if role in ("user", "assistant") and isinstance(content, str) and content.strip():
+            cleaned.append({"role": role, "content": content})
+    return cleaned[-MAX_HISTORY_MESSAGES:]
+
+
 @app.route("/chat", methods=["POST"])
 def chat():
+    client, model_name = get_ai_client()
+    if client is None:
+        return jsonify({"error": "The assistant isn't set up correctly. Please contact the site owner."}), 500
+
     user_message = request.form.get("message", "").strip()
     image = request.files.get("image")
     image_bytes = None
@@ -398,7 +468,7 @@ def chat():
         return jsonify({"error": "Empty message"}), 400
 
     sid = get_sid()
-    history = list(HISTORY.get(sid, []))
+    history = parse_client_history(request.form.get("history"), HISTORY.get(sid, []))
 
     stored_text = user_message
     if image_bytes:
@@ -423,8 +493,27 @@ def chat():
         + [{"role": "user", "content": user_content}]
     )
 
+    if IS_VERCEL:
+        try:
+            completion = complete_chat(client, model_name, messages)
+        except Exception as e:
+            print(f"OpenAI error: {e}")
+            message, status = friendly_error(e)
+            return jsonify({"error": message}), status
+
+        reply_text = ""
+        if completion.choices and completion.choices[0].message:
+            reply_text = completion.choices[0].message.content or ""
+        if not reply_text.strip():
+            return jsonify({"error": "The assistant didn't return an answer. Please try again."}), 502
+
+        history.append({"role": "user", "content": stored_text})
+        history.append({"role": "assistant", "content": reply_text})
+        HISTORY[sid] = history[-MAX_HISTORY_MESSAGES:]
+        return Response(reply_text, mimetype="text/plain", headers={"Cache-Control": "no-cache"})
+
     try:
-        stream, first_chunk = open_stream(messages)
+        stream, first_chunk = open_stream(client, model_name, messages)
     except Exception as e:
         print(f"OpenAI error: {e}")
         message, status = friendly_error(e)
