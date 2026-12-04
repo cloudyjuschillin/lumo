@@ -242,8 +242,15 @@ button, input, select { font: inherit; }
     white-space: nowrap;
 }
 
-.tutor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tutor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
 .tutor-card {
+    display: flex;
+    flex-direction: column;
     padding: 22px;
     border: 1px solid var(--directory-line);
     border-radius: 16px;
@@ -281,7 +288,7 @@ button, input, select { font: inherit; }
 .tutor-details {
     display: grid;
     gap: 9px;
-    margin: 0;
+    margin: auto 0 0;
     border-top: 1px solid var(--directory-line);
     padding-top: 13px;
 }
