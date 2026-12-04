@@ -1806,7 +1806,11 @@ body.human-development {
     }
 
     .human-development .weekly-goal {
-        grid-template-columns: 1fr 88px;
+        grid-template-columns: 1fr auto;
+    }
+
+    .human-development .study-task-form {
+        grid-template-columns: 1fr;
     }
 
     .human-development .study-task-details {

@@ -63,10 +63,27 @@ document.querySelector(".activity-panel select").addEventListener("change", () =
     showDashboardFeedback("The chart shows sample weekly activity; changing the period is not connected in this preview.");
 });
 
-menuButton.addEventListener("click", () => {
-    const open = sidebar.classList.toggle("open");
+function setSidebarOpen(open) {
+    sidebar.classList.toggle("open", open);
     menuButton.setAttribute("aria-expanded", String(open));
     menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+}
+
+menuButton.addEventListener("click", () => {
+    setSidebarOpen(!sidebar.classList.contains("open"));
+});
+
+document.addEventListener("click", (event) => {
+    if (!sidebar.classList.contains("open")) return;
+    if (sidebar.contains(event.target) || menuButton.contains(event.target)) return;
+    setSidebarOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && sidebar.classList.contains("open")) {
+        setSidebarOpen(false);
+        menuButton.focus();
+    }
 });
 
 document.querySelectorAll(".teacher-nav a").forEach((link) => {
@@ -77,8 +94,6 @@ document.querySelectorAll(".teacher-nav a").forEach((link) => {
         });
         link.classList.add("active");
         link.setAttribute("aria-current", "location");
-        sidebar.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation");
+        setSidebarOpen(false);
     });
 });
