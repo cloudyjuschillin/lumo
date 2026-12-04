@@ -215,27 +215,32 @@
   }
 
   async function readReply(res) {
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder();
     const marker = "[[ERROR]]";
     let text = "";
     let body = null;
 
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      text += decoder.decode(value, { stream: true });
-      const visible = text.split(marker)[0];
-      if (visible.trim()) {
-        if (!body) {
-          hideThinking();
-          body = createAiMessage();
+    if (res.body && typeof res.body.getReader === "function") {
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        text += decoder.decode(value, { stream: true });
+        const visible = text.split(marker)[0];
+        if (visible.trim()) {
+          if (!body) {
+            hideThinking();
+            body = createAiMessage();
+          }
+          body.innerHTML = renderMarkdown(visible);
+          chatBox.scrollTop = chatBox.scrollHeight;
         }
-        body.innerHTML = renderMarkdown(visible);
-        chatBox.scrollTop = chatBox.scrollHeight;
       }
+      text += decoder.decode();
+    } else {
+      text = await res.text();
     }
-    text += decoder.decode();
     hideThinking();
 
     const parts = text.split(marker);
@@ -289,6 +294,14 @@
     const image = selectedImage;
     if (!message && !image) return;
 
+    const recentHistory = messages
+      .filter((m) => m.className === "user" || m.className === "ai")
+      .slice(-12)
+      .map((m) => ({
+        role: m.className === "user" ? "user" : "assistant",
+        content: m.text
+      }));
+
     addMessage("user", "You:", message, image ? URL.createObjectURL(image) : null);
     input.value = "";
     clearImage();
@@ -299,6 +312,7 @@
       showThinking();
       const formData = new FormData();
       formData.append("message", message);
+      formData.append("history", JSON.stringify(recentHistory));
       if (image) {
         const small = typeof window.resizeImage === "function" ? await window.resizeImage(image) : image;
         formData.append("image", small, "image." + (small.type === "image/jpeg" ? "jpg" : "png"));
