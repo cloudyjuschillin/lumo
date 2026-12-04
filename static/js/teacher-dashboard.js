@@ -15,6 +15,31 @@ const searchInput = document.querySelector("#dashboard-search");
 const searchStatus = document.querySelector("#dashboard-search-status");
 const emptyResults = document.querySelector("#dashboard-empty-results");
 const feedback = document.querySelector("#dashboard-feedback");
+const profileButton = document.querySelector("#sidebar-profile-button");
+const accountMenu = document.querySelector("#account-menu");
+
+function setAccountMenuOpen(open) {
+    accountMenu.hidden = !open;
+    profileButton.setAttribute("aria-expanded", String(open));
+}
+
+profileButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setAccountMenuOpen(accountMenu.hidden);
+});
+
+document.addEventListener("click", (event) => {
+    if (!accountMenu.hidden && !accountMenu.contains(event.target) && !profileButton.contains(event.target)) {
+        setAccountMenuOpen(false);
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !accountMenu.hidden) {
+        setAccountMenuOpen(false);
+        profileButton.focus();
+    }
+});
 
 function showDashboardFeedback(message) {
     feedback.textContent = message;

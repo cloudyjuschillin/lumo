@@ -141,7 +141,12 @@ def human_development():
 
 @app.route("/teacher-dashboard")
 def teacher_dashboard():
-    return render_template("teacher-dashboard.html")
+    if not session.get("profile"):
+        return redirect(url_for("login"))
+
+    response = Response(render_template("teacher-dashboard.html"))
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 @app.route("/tutors")
 def tutors():
@@ -198,7 +203,7 @@ def inject_current_user():
 def signup():
     if request.method == "GET":
         if session.get("profile"):
-            return redirect(url_for("account"))
+            return redirect(url_for("teacher_dashboard"))
         return render_template("signup.html")
 
     payload = request.get_json(silent=True) if request.is_json else request.form
@@ -250,15 +255,15 @@ def signup():
 
     next_url = f"{url_for('home')}?category={interest}#find-support"
     if request.is_json:
-        return jsonify({"ok": True, "profile": profile, "next_url": next_url, "account_url": url_for("account")}), 201
-    return redirect(url_for("account"))
+        return jsonify({"ok": True, "profile": profile, "next_url": next_url, "account_url": url_for("teacher_dashboard")}), 201
+    return redirect(url_for("teacher_dashboard"))
 
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "GET":
         if session.get("profile"):
-            return redirect(url_for("account"))
+            return redirect(url_for("teacher_dashboard"))
         return render_template("login.html")
 
     payload = request.get_json(silent=True) if request.is_json else request.form
@@ -295,8 +300,8 @@ def login():
     session["profile"] = profile
 
     if request.is_json:
-        return jsonify({"ok": True, "profile": profile, "next_url": url_for("account")}), 200
-    return redirect(url_for("account"))
+        return jsonify({"ok": True, "profile": profile, "next_url": url_for("teacher_dashboard")}), 200
+    return redirect(url_for("teacher_dashboard"))
 
 
 @app.route("/logout", methods=["GET", "POST"])
@@ -309,53 +314,7 @@ def logout():
 
 @app.route("/account", methods=["GET", "POST"])
 def account():
-    profile = session.get("profile")
-    if not profile:
-        if request.is_json:
-            return jsonify({"error": "Authentication required."}), 401
-        return redirect(url_for("login"))
-
-    if request.method == "GET":
-        return render_template("account.html", profile=profile)
-
-    payload = request.get_json(silent=True) if request.is_json else request.form
-    payload = payload or {}
-
-    name = str(payload.get("name", "")).strip()
-    role = str(payload.get("role", profile["role"])).strip()
-    interest = str(payload.get("interest", profile["interest"])).strip()
-
-    def update_error(message, status=400):
-        if request.is_json:
-            return jsonify({"error": message}), status
-        return render_template("account.html", profile=profile, error=message), status
-
-    if not name or len(name) > 100:
-        return update_error("Please enter your name (up to 100 characters).")
-    if role not in VALID_ROLES:
-        return update_error("Please choose a valid role.")
-    if interest not in VALID_INTERESTS:
-        return update_error("Please choose a valid learning interest.")
-
-    with closing(sqlite3.connect(DB_PATH)) as conn:
-        conn.execute(
-            "UPDATE signups SET name = ?, role = ?, interest = ? WHERE id = ?",
-            (name, role, interest, profile["id"]),
-        )
-        conn.commit()
-
-    updated_profile = {
-        "id": profile["id"],
-        "name": name,
-        "email": profile["email"],
-        "role": role,
-        "interest": interest,
-    }
-    session["profile"] = updated_profile
-
-    if request.is_json:
-        return jsonify({"ok": True, "profile": updated_profile}), 200
-    return render_template("account.html", profile=updated_profile, saved=True)
+    return redirect(url_for("teacher_dashboard"))
 
 
 @app.route("/api/profile", methods=["GET"])

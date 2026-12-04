@@ -45,7 +45,7 @@ if (loginForm) {
                 return;
             }
 
-            window.location.href = data.next_url || "/account";
+            window.location.href = data.next_url || "/teacher-dashboard";
         } catch (_err) {
             loginFeedback.textContent = "Network error while logging in. Please try again.";
             loginFeedback.hidden = false;

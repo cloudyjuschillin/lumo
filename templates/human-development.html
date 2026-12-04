@@ -34,11 +34,10 @@
                     aria-hidden="true"></i>Lumo</a>
             <ul id="hd-nav" data-nav-menu>
                 <li><a href="{{ url_for('tutors') }}" data-i18n="findTutors">Find tutors</a></li>
-                <li><a href="{{ url_for('index') }}#test-prep" data-i18n="exploreLumo">Explore Lumo</a></li>
+                <li><a href="{{ url_for('index') }}#top" data-i18n="exploreLumo">Explore Lumo</a></li>
                 <li><a href="#find-support" data-i18n="findSupport">Find support</a></li>
                 <li><a href="#approach" data-i18n="ourApproach">Our approach</a></li>
-                <li class="nav-mobile-cta"><a class="btn" href="{{ url_for('signup') }}" data-i18n="joinPilot">Join the
-                        pilot</a></li>
+                <li class="nav-mobile-cta"><a class="btn" href="{{ url_for('teacher_dashboard') if current_user else url_for('signup') }}" data-i18n="{{ 'accountLabel' if current_user else 'joinPilot' }}">{{ 'Account' if current_user else 'Explore a learning path' }}</a></li>
             </ul>
             <div class="nav-actions">
                 <label class="language-picker">
@@ -52,7 +51,7 @@
                         <option value="hi">हिंदी</option>
                     </select>
                 </label>
-                <a class="btn nav-cta-desktop" href="{{ url_for('signup') }}" data-i18n="joinPilot">Join the pilot</a>
+                <a class="btn nav-cta-desktop" href="{{ url_for('teacher_dashboard') if current_user else url_for('signup') }}" data-i18n="{{ 'accountLabel' if current_user else 'joinPilot' }}">{{ 'Account' if current_user else 'Explore a learning path' }}</a>
                 <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="hd-nav"
                     aria-label="Toggle navigation menu">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -71,16 +70,12 @@
     <div class="hero" id="top">
         <div class="wrap">
             <div class="hero-copy reveal">
-                <span class="tag" data-i18n="heroTag">Education is a human right—and a path forward</span>
+                <span class="tag" data-i18n="heroTag">Accessible learning for everyone</span>
                 <h1 data-i18n="heroTitle">Learning that helps people thrive.</h1>
-                <p data-i18n="heroDescription">Lumo brings learners, educators, and communities together with
-                    practical, inclusive tools for
-                    learning and growth—wherever life happens.</p>
+                <p class="hero-description" data-i18n="heroDescription">Connect with dedicated educators for personalized, practical study tools, and flexible lessons that fit your schedule.</p>
                 <div class="hero-actions">
-                    <a class="btn" href="{{ url_for('tutors') }}" data-i18n="findTutors">Find tutors</a>
+                    <a class="btn hero-find-tutors" href="{{ url_for('tutors') }}" data-i18n="heroFindTutor">Find a tutor →</a>
                 </div>
-                <p class="hero-note" data-i18n="heroNote">Designed around people first: accessible, encouraging, and
-                    ready for real life.</p>
             </div>
 
             <div class="pills reveal" aria-hidden="true">

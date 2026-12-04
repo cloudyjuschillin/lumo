@@ -89,15 +89,33 @@ button { cursor: pointer; }
     background: rgb(255 255 255 / 12%);
 }
 
+.sidebar-profile-menu {
+    position: relative;
+    margin-top: auto;
+}
+
 .sidebar-profile {
+    width: 100%;
     display: grid;
     grid-template-columns: 40px 1fr 28px;
     align-items: center;
     gap: 9px;
-    margin-top: auto;
-    padding: 14px 8px 0;
-    border-top: 1px solid rgb(255 255 255 / 12%);
+    padding: 9px;
+    border: 1px solid rgb(255 255 255 / 16%);
+    border-radius: 12px;
+    color: #fff;
+    text-align: left;
+    background: rgb(255 255 255 / 5%);
+    transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
 }
+
+.sidebar-profile:hover,
+.sidebar-profile[aria-expanded="true"] {
+    border-color: rgb(255 255 255 / 30%);
+    background: rgb(255 255 255 / 12%);
+}
+
+.sidebar-profile:active { transform: scale(.98); }
 
 .profile-avatar,
 .topbar-avatar {
@@ -105,7 +123,7 @@ button { cursor: pointer; }
     place-items: center;
     border-radius: 50%;
     background: #e7bd6a;
-    color: #40583a;
+    color: #f7b92e;
     font-weight: 850;
 }
 
@@ -113,7 +131,63 @@ button { cursor: pointer; }
 .profile-meta strong, .profile-meta small { display: block; }
 .profile-meta strong { font-size: 13px; }
 .profile-meta small { margin-top: 2px; color: #bdcbb6; font-size: 11px; }
-.sidebar-profile a { color: #dfe7da; text-align: right; text-decoration: none; }
+.profile-menu-arrow {
+    color: #dfe7da;
+    font-size: 18px;
+    text-align: right;
+    transition: transform .2s ease;
+}
+
+.sidebar-profile[aria-expanded="true"] .profile-menu-arrow {
+    transform: rotate(180deg);
+}
+
+.account-menu {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 30;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 10px;
+    background: #2f4430;
+    box-shadow: 0 10px 24px rgb(20 35 20 / 28%);
+}
+
+.account-menu:not([hidden]) {
+    animation: account-menu-in .18s ease-out both;
+}
+
+.account-menu button {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    color: #fff;
+    background: #1d2c4c;
+    font-size: 13px;
+    font-weight: 750;
+    text-align: left;
+    text-decoration: none;
+    transition: background-color .18s ease;
+}
+
+.account-menu button:hover,
+.account-menu button:focus-visible {
+    color: #fff;
+    background: #24385b;
+}
+
+.account-menu button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+}
+
+@keyframes account-menu-in {
+    from { opacity: 0; transform: translateY(6px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
 
 .teacher-workspace { min-width: 0; }
 
