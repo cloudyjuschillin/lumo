@@ -347,12 +347,16 @@
       sendMessage();
     }
   });
-  attachBtn.addEventListener("click", () => imageInput.click());
-  imageInput.addEventListener("change", () => {
-    const file = imageInput.files[0];
-    if (file) selectImage(file);
-  });
-  previewRemove.addEventListener("click", clearImage);
+  if (attachBtn && imageInput) {
+    attachBtn.addEventListener("click", () => imageInput.click());
+    imageInput.addEventListener("change", () => {
+      const file = imageInput.files[0];
+      if (file) selectImage(file);
+    });
+  }
+  if (previewRemove) {
+    previewRemove.addEventListener("click", clearImage);
+  }
   chatToggle.addEventListener("click", () => setPanel(true));
   chatClose.addEventListener("click", () => setPanel(false));
   chatPanel.addEventListener("keydown", (event) => {
