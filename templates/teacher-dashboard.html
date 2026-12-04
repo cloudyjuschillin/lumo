@@ -29,10 +29,17 @@
                 <a href="#resources"><span aria-hidden="true">▤</span><span>Resources</span></a>
             </nav>
 
-            <div class="sidebar-profile">
-                <span class="profile-avatar" id="sidebar-avatar">T</span>
-                <span class="profile-meta"><strong id="sidebar-name">Teacher</strong><small>Teacher account</small></span>
-                <a href="{{ url_for('signup') }}" aria-label="Back to profile">↗</a>
+            <div class="sidebar-profile-menu">
+                <button class="sidebar-profile" id="sidebar-profile-button" type="button" aria-expanded="false" aria-controls="account-menu">
+                    <span class="profile-avatar" id="sidebar-avatar">T</span>
+                    <span class="profile-meta"><strong id="sidebar-name">Teacher</strong><small>Teacher account</small></span>
+                    <span class="profile-menu-arrow" aria-hidden="true">⌄</span>
+                </button>
+                <div class="account-menu" id="account-menu" hidden>
+                    <form method="post" action="{{ url_for('logout') }}">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
             </div>
         </aside>
 
