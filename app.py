@@ -32,38 +32,27 @@ HISTORY = {}
 RETRY_DELAYS = (0.5, 1) if IS_VERCEL else (0.5, 1, 2)
 
 
-def get_ai_client():
-    """Return (OpenAI client, model_name) for the first configured provider, or (None, None)."""
-    groq_key = os.getenv("GROQ_API_KEY", "").strip()
-    if groq_key:
-        return (
-            OpenAI(
-                api_key=groq_key,
-                base_url="https://api.groq.com/openai/v1",
-                timeout=25.0,
-            ),
-            MODEL_NAME or "openai/gpt-oss-120b",
-        )
+def _clean_env(name):
+    return os.getenv(name, "").strip().strip('"').strip("'")
 
-    openai_key = os.getenv("OPENAI_API_KEY", "").strip()
-    if openai_key:
-        return (
-            OpenAI(api_key=openai_key, timeout=25.0),
-            MODEL_NAME or "gpt-4o-mini",
-        )
 
-    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if gemini_key:
-        return (
-            OpenAI(
-                api_key=gemini_key,
-                base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
-                timeout=25.0,
-            ),
-            MODEL_NAME or "gemini-2.5-flash",
-        )
-
-    return None, None
+def get_ai_clients():
+    """Return configured (provider, OpenAI client, model_name) entries in priority order."""
+    providers = [
+        ("groq", "GROQ_API_KEY", "https://api.groq.com/openai/v1", "openai/gpt-oss-120b"),
+        ("openai", "OPENAI_API_KEY", None, "gpt-4o-mini"),
+        ("gemini", "GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai/", "gemini-2.5-flash"),
+    ]
+    clients = []
+    for name, env_var, base_url, default_model in providers:
+        key = _clean_env(env_var)
+        if not key:
+            continue
+        kwargs = {"api_key": key, "timeout": 25.0}
+        if base_url:
+            kwargs["base_url"] = base_url
+        clients.append((name, OpenAI(**kwargs), MODEL_NAME or default_model))
+    return clients
 
 
 def get_sid():
@@ -447,8 +436,9 @@ def parse_client_history(raw_history, fallback):
 
 @app.route("/chat", methods=["POST"])
 def chat():
-    client, model_name = get_ai_client()
-    if client is None:
+    clients = get_ai_clients()
+    if not clients:
+        app.logger.error("Chat error: none of GROQ_API_KEY, OPENAI_API_KEY, or GEMINI_API_KEY are set.")
         return jsonify({"error": "The assistant isn't set up correctly. Please contact the site owner."}), 500
 
     user_message = request.form.get("message", "").strip()
@@ -493,12 +483,25 @@ def chat():
         + [{"role": "user", "content": user_content}]
     )
 
+    def _should_fallback(e):
+        status = getattr(e, "status_code", None)
+        return isinstance(e, AuthenticationError) or status in (401, 403, 404, 429)
+
     if IS_VERCEL:
-        try:
-            completion = complete_chat(client, model_name, messages)
-        except Exception as e:
-            print(f"OpenAI error: {e}")
-            message, status = friendly_error(e)
+        completion = None
+        last_error = None
+        for provider, client, model_name in clients:
+            try:
+                completion = complete_chat(client, model_name, messages)
+                break
+            except Exception as e:
+                last_error = e
+                app.logger.error("AI provider %s failed: %s", provider, e)
+                if not _should_fallback(e):
+                    break
+
+        if completion is None:
+            message, status = friendly_error(last_error)
             return jsonify({"error": message}), status
 
         reply_text = ""
@@ -512,11 +515,19 @@ def chat():
         HISTORY[sid] = history[-MAX_HISTORY_MESSAGES:]
         return Response(reply_text, mimetype="text/plain", headers={"Cache-Control": "no-cache"})
 
-    try:
-        stream, first_chunk = open_stream(client, model_name, messages)
-    except Exception as e:
-        print(f"OpenAI error: {e}")
-        message, status = friendly_error(e)
+    stream = first_chunk = last_error = None
+    for provider, client, model_name in clients:
+        try:
+            stream, first_chunk = open_stream(client, model_name, messages)
+            break
+        except Exception as e:
+            last_error = e
+            app.logger.error("AI provider %s stream failed: %s", provider, e)
+            if not _should_fallback(e):
+                break
+
+    if stream is None:
+        message, status = friendly_error(last_error)
         return jsonify({"error": message}), status
 
     def generate():
