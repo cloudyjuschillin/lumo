@@ -1629,11 +1629,18 @@ body :is(a, button, input, select, textarea):focus-visible {
         linear-gradient(120deg, #fbfbff 0%, #fff 52%, #f2f5fa 100%);
 }
 
+.human-development .hero .wrap {
+    min-height: calc(100svh - 80px);
+}
+
+.lumo-explore .hero .wrap {
+    min-height: calc(100svh - 116px);
+}
+
 .human-development .hero .wrap,
 .lumo-explore .hero .wrap {
     position: relative;
     z-index: 1;
-    min-height: calc(100svh - 116px);
     align-items: center;
     gap: clamp(28px, 5vw, 76px);
     padding-block: clamp(24px, 3.5vh, 48px);
