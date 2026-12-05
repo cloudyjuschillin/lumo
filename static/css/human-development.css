@@ -1664,10 +1664,13 @@ body.human-development {
 }
 
 .human-development .timer-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 42px;
     padding: 9px 15px;
     border-radius: 999px;
-    font: 800 14px var(--body);
+    font: 800 14px/1.2 var(--body);
     cursor: pointer;
 }
 

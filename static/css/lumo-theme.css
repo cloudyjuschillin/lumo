@@ -1271,6 +1271,9 @@ body :is(a, button, input, select, textarea):focus-visible {
 
 .btn,
 .btn.coral {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 48px;
     border: 1px solid transparent;
     border-radius: 15px;
@@ -1279,6 +1282,8 @@ body :is(a, button, input, select, textarea):focus-visible {
     box-shadow: 0 10px 24px rgb(29 44 76 / 20%);
     font-weight: 750;
     letter-spacing: -.01em;
+    line-height: 1.2;
+    text-align: center;
     transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
 }
 

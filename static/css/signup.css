@@ -564,6 +564,7 @@ a {
     cursor: pointer;
     font-size: 14px;
     font-weight: 800;
+    line-height: 1.2;
     text-decoration: none;
     transition: background-color .15s, transform .15s;
 }
@@ -577,6 +578,7 @@ a {
 
 .submit-button span:last-child {
     font-size: 20px;
+    line-height: 1;
 }
 
 .secure-note {
@@ -646,6 +648,9 @@ a {
 }
 
 .reset-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 44px;
     padding: 0 12px;
     border: 0;
@@ -654,6 +659,7 @@ a {
     cursor: pointer;
     font-size: 13px;
     font-weight: 800;
+    line-height: 1.2;
 }
 
 [hidden] {
