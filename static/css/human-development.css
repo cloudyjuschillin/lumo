@@ -624,6 +624,7 @@ body.human-development {
 .human-development .saved-toggle {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     min-height: 44px;
     border: 1px solid #d7dfec;
@@ -631,7 +632,7 @@ body.human-development {
     padding: 0 14px;
     background: #fff;
     color: #527733;
-    font: 800 14px var(--body);
+    font: 800 14px/1.2 var(--body);
     cursor: pointer;
 }
 
@@ -670,7 +671,7 @@ body.human-development {
     padding: 5px 0;
     background: transparent;
     color: #527733;
-    font: 800 14px var(--body);
+    font: 800 14px/1.2 var(--body);
     text-decoration: underline;
     text-underline-offset: 3px;
     cursor: pointer;
