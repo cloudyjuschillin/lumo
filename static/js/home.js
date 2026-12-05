@@ -57,7 +57,7 @@
             time: timeSelect.options[timeSelect.selectedIndex].text
         });
         var link = document.createElement("a");
-        link.href = "/human-development?category=" + encodeURIComponent(currentRoute.goal) + "#find-support";
+        link.href = "/?category=" + encodeURIComponent(currentRoute.goal) + "#find-support";
         link.textContent = translate("routeLink");
         routeResult.replaceChildren(title, description, link);
         routeResult.hidden = false;

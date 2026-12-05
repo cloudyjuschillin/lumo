@@ -10,7 +10,6 @@
 
 {% block styles %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
-    <script src="{{ url_for('static', filename='js/login.js') }}" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -88,4 +87,8 @@
             <p class="form-footer">© 2026 Lumo · Learning for everyone</p>
         </section>
     </main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
 {% endblock %}

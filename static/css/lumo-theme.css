@@ -1485,7 +1485,7 @@ html {
 body {
     color: var(--lumo-navy);
     background: var(--lumo-canvas);
-    font-family: Inter, "Noto Sans Myanmar", "Myanmar Text", "Segoe UI", system-ui, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Myanmar", "Myanmar Text", sans-serif;
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -1518,7 +1518,11 @@ body :is(a, button, input, select, textarea):focus-visible {
 
 .btn,
 .btn.coral {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 48px;
+    padding: 12px 24px;
     border: 1px solid transparent;
     border-radius: 15px;
     color: #fff;
@@ -1526,6 +1530,8 @@ body :is(a, button, input, select, textarea):focus-visible {
     box-shadow: 0 10px 24px rgb(29 44 76 / 20%);
     font-weight: 750;
     letter-spacing: -.01em;
+    line-height: 1.2;
+    text-align: center;
     transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
 }
 
@@ -1660,7 +1666,7 @@ body :is(a, button, input, select, textarea):focus-visible {
     max-width: 12ch;
     margin: 20px 0 18px;
     color: var(--lumo-navy);
-    font-family: Inter, "Noto Sans Myanmar", "Myanmar Text", "Segoe UI", system-ui, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Myanmar", "Myanmar Text", sans-serif;
     font-size: clamp(46px, 6.4vw, 76px);
     font-weight: 830;
     letter-spacing: -.075em;
@@ -1671,7 +1677,7 @@ body :is(a, button, input, select, textarea):focus-visible {
 .human-development h3,
 .lumo-explore h2,
 .lumo-explore h3 {
-    font-family: Inter, "Noto Sans Myanmar", "Myanmar Text", "Segoe UI", system-ui, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Myanmar", "Myanmar Text", sans-serif;
     letter-spacing: -.045em;
 }
 

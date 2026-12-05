@@ -327,6 +327,9 @@ button { cursor: pointer; }
 }
 
 .new-class-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 46px;
     padding: 0 17px;
     border: 0;
@@ -334,10 +337,11 @@ button { cursor: pointer; }
     color: #fff;
     background: var(--td-green);
     font-weight: 800;
+    line-height: 1.2;
     box-shadow: 0 8px 18px rgb(64 88 58 / 16%);
 }
 
-.new-class-button span { margin-right: 6px; font-size: 18px; }
+.new-class-button span { margin-right: 6px; font-size: 18px; line-height: 1; }
 
 .metric-grid {
     display: grid;

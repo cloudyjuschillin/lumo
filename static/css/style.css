@@ -130,8 +130,11 @@
  }
 
  .btn {
-     display: inline-block;
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
      font-weight: 700;
+     line-height: 1.2;
      border-radius: 999px;
      padding: 12px 26px;
      background: var(--sun);

@@ -6,6 +6,8 @@ const profileFeedback = document.querySelector("#profile-feedback");
 const nextStepLink = document.querySelector("#success-next-step");
 const createAnotherButton = document.querySelector("#create-another");
 const nameInput = document.querySelector("#full-name");
+const passwordInput = document.querySelector("#password");
+const passwordToggle = document.querySelector("[data-password-toggle]");
 let submittedName = "";
 let submittedRoleKey = "learnerRole";
 let submittedRoleFallback = "learner";
@@ -14,6 +16,15 @@ function translate(key, fallback, values) {
     return typeof window.lumoTranslate === "function"
         ? window.lumoTranslate(key, values)
         : fallback;
+}
+
+if (passwordInput && passwordToggle) {
+    passwordToggle.addEventListener("click", () => {
+        const show = passwordInput.type === "password";
+        passwordInput.type = show ? "text" : "password";
+        passwordToggle.setAttribute("aria-pressed", String(show));
+        passwordToggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
 }
 
 function renderSuccess() {
@@ -44,16 +55,10 @@ signupForm.addEventListener("submit", async (event) => {
     }
 
     nameInput.removeAttribute("aria-invalid");
-    submittedRoleKey = role === "Teacher" ? "teacherRole" : "learnerRole";
-    submittedRoleFallback = role.toLowerCase();
-    if (role === "Teacher") {
-        nextStepLink.querySelector("span:first-child").textContent = "Open teacher dashboard";
-    } else {
-        nextStepLink.href = `/human-development?category=${encodeURIComponent(interest)}#find-support`;
-        nextStepLink.querySelector("span:first-child").textContent = translate("signupRecommendedResources", "Explore matching resources");
-    }
-    renderSuccess();
     profileFeedback.hidden = true;
+    if (submitButton) {
+        submitButton.disabled = true;
+    }
 
     try {
         const response = await fetch(signupForm.getAttribute("action") || "/signup", {
@@ -72,9 +77,13 @@ signupForm.addEventListener("submit", async (event) => {
         submittedName = fullName.split(/\s+/)[0];
         submittedRoleKey = role === "Teacher" ? "teacherRole" : role === "Mentor" ? "mentorRole" : "learnerRole";
         submittedRoleFallback = role.toLowerCase();
-        nextStepLink.href = role === "Teacher"
-            ? `/teacher-dashboard?name=${encodeURIComponent(submittedName)}`
-            : data.next_url || `/?category=${encodeURIComponent(interest)}#find-support`;
+        if (role === "Teacher") {
+            nextStepLink.href = data.account_url || "/teacher-dashboard";
+            nextStepLink.querySelector("span:first-child").textContent = "Open teacher dashboard";
+        } else {
+            nextStepLink.href = data.next_url || `/?category=${encodeURIComponent(interest)}#find-support`;
+            nextStepLink.querySelector("span:first-child").textContent = translate("signupRecommendedResources", "Explore matching resources");
+        }
         renderSuccess();
         signupForm.hidden = true;
         successPanel.hidden = false;
@@ -91,6 +100,11 @@ signupForm.addEventListener("submit", async (event) => {
 
 createAnotherButton.addEventListener("click", () => {
     signupForm.reset();
+    if (passwordInput && passwordToggle) {
+        passwordInput.type = "password";
+        passwordToggle.setAttribute("aria-pressed", "false");
+        passwordToggle.setAttribute("aria-label", "Show password");
+    }
     nameInput.removeAttribute("aria-invalid");
     profileFeedback.textContent = "";
     profileFeedback.hidden = true;

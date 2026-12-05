@@ -10,7 +10,6 @@
 
 {% block styles %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
-    <script src="{{ url_for('static', filename='js/signup.js') }}" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -168,7 +167,7 @@
                     <p id="success-copy"></p>
                     <a class="submit-button success-link" href="{{ url_for('index') }}"><span data-lumo-i18n="exploreLumo">Explore Lumo</span> <span
                             aria-hidden="true">→</span></a>
-                    <a class="secondary-link" id="success-next-step" href="{{ url_for('human_development') }}?category=digital#find-support"><span data-lumo-i18n="signupRecommendedResources">Explore matching resources</span> <span
+                    <a class="secondary-link" id="success-next-step" href="{{ url_for('home') }}?category=digital#find-support"><span data-lumo-i18n="signupRecommendedResources">Explore matching resources</span> <span
                             aria-hidden="true">→</span></a>
                     <button class="reset-button" id="create-another" type="button" data-lumo-i18n="createAnother">Choose another path</button>
                 </section>
@@ -180,4 +179,5 @@
 
 {% block scripts %}
     <script src="{{ url_for('static', filename='js/lumo-language.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/signup.js') }}"></script>
 {% endblock %}
