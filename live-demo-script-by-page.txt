@@ -1,0 +1,63 @@
+LUMO - 3-MINUTE LIVE DEMO SCRIPT (SEPARATED BY PAGE)
+======================================================
+
+PRE-DEMO SETUP
+--------------
+- Start the Flask server (python app.py) and open "/" in Tab 1.
+- Have a sample homework/math image (.png or .jpg) ready on your desktop for the AI assistant demo.
+- Pre-register or log in as a Teacher in Tab 2 so "/teacher-dashboard" is ready in one click.
+
+
+PAGE 1: Home / Landing Page (/)
+-------------------------------
+ACTION:
+Stay on "/" (human-development.html). Scroll slightly to show the Language Picker and Opportunity Finder.
+Click the language picker -> switch to မြန်မာ (Myanmar), pause 2 seconds so judges see the UI translate, then switch back to English.
+
+SAY:
+"Millions of learners—especially across multilingual and underserved communities—don't lack motivation; they lack tools built in their own language and connected to real opportunities.
+
+This is Lumo—a human-centered learning platform. Right from the home page, learners can switch instantly across six languages—including English and Myanmar."
+
+
+PAGE 2: AI Learning Assistant (Chatbot Widget - /chat)
+------------------------------------------------------
+ACTION:
+Click the Lumo learning assistant button on the page.
+Type a quick prompt (e.g., "Explain fractions like sharing a roti in 3 simple steps") — or attach your sample homework image — and hit Send.
+
+SAY:
+"Every page on Lumo includes our AI Learning Assistant. Unlike a generic chatbot, it supports image uploads—so a student can snap a photo of a homework problem—and streams clear, concise explanations in real time.
+
+Under the hood, our /chat backend uses Server-Sent Events for instant streaming and automatically falls back across Groq, OpenAI, and Gemini if any provider hits a rate limit—so learners never hit a dead end."
+
+
+PAGE 3: Learning Hub (/index)
+-----------------------------
+ACTION:
+Click "Explore Lumo" in the nav to open "/index". Quickly scroll past Learning Paths, University Entrance Test Prep, and Scholarships & Credentials.
+
+SAY:
+"In the Learning Hub, students don't just get isolated lessons—they get structured learning paths, university entrance test prep, scholarships, and a personal study plan builder."
+
+
+PAGE 4: Tutor Directory (/tutors)
+---------------------------------
+ACTION:
+Click "Find tutors" in the nav to open "/tutors".
+
+SAY:
+"And because technology works best alongside human mentorship, our Tutor Directory connects learners with real subject tutors—like Sayar U Win Naing and Daw Htet Htet Aung—with direct Lumo support."
+
+
+PAGE 5: Teacher Dashboard (/teacher-dashboard) & Closing
+--------------------------------------------------------
+ACTION:
+Switch to Tab 2 (or click Account / "/teacher-dashboard"). Point to Your classes, Needs review, Class progress, and Quick create. Then stop clicking and look at the judges.
+
+SAY:
+"Lumo supports Learners, Teachers, and Mentors. When a teacher logs in, they land on their Teacher Dashboard—where they can manage their classes, see assignments that need review, track class progress, and create new resources in seconds.
+
+To wrap up: Lumo brings multilingual access, a resilient multimodal AI tutor, structured opportunities, and teacher/mentor tools into one lightweight web app.
+
+Technology shouldn't add barriers—it should open doors. Thank you, and we're ready for questions."

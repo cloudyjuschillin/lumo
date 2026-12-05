@@ -1375,6 +1375,7 @@ body :is(a, button, input, select, textarea):focus-visible {
 .lumo-explore .hero {
     position: relative;
     overflow: hidden;
+    padding: 0;
     background:
         radial-gradient(ellipse at 77% 12%, rgb(239 201 106 / 25%), transparent 29%),
         radial-gradient(ellipse at 8% 90%, rgb(29 44 76 / 10%), transparent 36%),
@@ -1385,10 +1386,10 @@ body :is(a, button, input, select, textarea):focus-visible {
 .lumo-explore .hero .wrap {
     position: relative;
     z-index: 1;
-    min-height: 570px;
+    min-height: calc(100svh - 116px);
     align-items: center;
     gap: clamp(28px, 5vw, 76px);
-    padding-block: clamp(46px, 7vw, 82px);
+    padding-block: clamp(24px, 3.5vh, 48px);
 }
 
 .human-development .hero-copy,
@@ -1417,10 +1418,10 @@ body :is(a, button, input, select, textarea):focus-visible {
 .human-development .hero h1,
 .lumo-explore .hero h1 {
     max-width: 12ch;
-    margin: 20px 0 18px;
+    margin: 14px 0 14px;
     color: var(--lumo-navy);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Myanmar", "Myanmar Text", sans-serif;
-    font-size: clamp(46px, 6.4vw, 76px);
+    font-size: clamp(40px, min(5.4vw, 8.2vh), 70px);
     font-weight: 830;
     letter-spacing: -.075em;
     line-height: .99;
@@ -1437,9 +1438,10 @@ body :is(a, button, input, select, textarea):focus-visible {
 .human-development .hero-copy > p:not(.hero-note),
 .lumo-explore .hero-copy > p {
     max-width: 55ch;
+    margin: 0 0 22px;
     color: var(--lumo-muted);
     font-size: clamp(16px, 1.45vw, 18px);
-    line-height: 1.75;
+    line-height: 1.65;
 }
 
 .human-development .hero .btn,
@@ -1466,8 +1468,8 @@ body :is(a, button, input, select, textarea):focus-visible {
     position: relative;
     display: grid;
     width: min(100%, 520px);
-    min-height: 420px;
-    height: min(460px, 45vw);
+    min-height: 330px;
+    height: clamp(330px, min(42vw, 56vh), 430px);
     justify-self: end;
     overflow: hidden;
     border: 1px solid rgb(255 255 255 / 55%);
@@ -1503,11 +1505,11 @@ body :is(a, button, input, select, textarea):focus-visible {
 }
 
 .human-development .pills .p1 {
-    top: 47%;
+    top: 44%;
     left: 50%;
     z-index: 1;
-    width: 220px;
-    height: 220px;
+    width: clamp(165px, 24vh, 210px);
+    height: clamp(165px, 24vh, 210px);
     transform: translate(-50%, -58%);
 }
 
@@ -1547,7 +1549,7 @@ body :is(a, button, input, select, textarea):focus-visible {
 }
 
 .human-development .hero-sticker {
-    bottom: 30px;
+    bottom: 22px;
     left: 50%;
     z-index: 2;
     border: 1px solid rgb(255 255 255 / 75%);
