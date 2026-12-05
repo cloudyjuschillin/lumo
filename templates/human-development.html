@@ -40,8 +40,8 @@
                 <li class="nav-mobile-cta"><a class="btn" href="{{ url_for('teacher_dashboard') if current_user else url_for('signup') }}" data-i18n="{{ 'accountLabel' if current_user else 'joinPilot' }}">{{ 'Account' if current_user else 'Explore a learning path' }}</a></li>
             </ul>
             <div class="nav-actions">
-                <label class="language-picker">
-                    <span class="sr-only" data-i18n="chooseLanguage">Choose language</span>
+                <div class="language-picker">
+                    <span class="sr-only" id="language-picker-label" data-i18n="chooseLanguage">Choose language</span>
                     <select id="language-picker" aria-label="Choose language" data-i18n-aria="chooseLanguage">
                         <option value="en">English</option>
                         <option value="my">မြန်မာ</option>
@@ -50,7 +50,7 @@
                         <option value="ar">العربية</option>
                         <option value="hi">हिंदी</option>
                     </select>
-                </label>
+                </div>
                 <a class="btn nav-cta-desktop" href="{{ url_for('teacher_dashboard') if current_user else url_for('signup') }}" data-i18n="{{ 'accountLabel' if current_user else 'joinPilot' }}">{{ 'Account' if current_user else 'Explore a learning path' }}</a>
                 <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="hd-nav"
                     aria-label="Toggle navigation menu">
