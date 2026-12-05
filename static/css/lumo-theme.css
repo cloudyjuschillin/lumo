@@ -1528,8 +1528,8 @@ body :is(a, button, input, select, textarea):focus-visible {
     color: #fff;
     background: linear-gradient(125deg, var(--lumo-electric), var(--lumo-electric-deep));
     box-shadow: 0 10px 24px rgb(29 44 76 / 20%);
-    font-weight: 750;
-    letter-spacing: -.01em;
+    font-weight: 650;
+    letter-spacing: 0;
     line-height: 1.2;
     text-align: center;
     transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
@@ -1569,8 +1569,8 @@ body :is(a, button, input, select, textarea):focus-visible {
     gap: 10px;
     color: var(--lumo-navy);
     font-size: 21px;
-    font-weight: 850;
-    letter-spacing: -.055em;
+    font-weight: 700;
+    letter-spacing: -.02em;
 }
 
 .human-development nav .logo i,
@@ -1657,7 +1657,7 @@ body :is(a, button, input, select, textarea):focus-visible {
     background: #fff;
     box-shadow: 0 6px 20px rgb(29 44 76 / 5%);
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: .055em;
     line-height: 1.35;
 }
@@ -1669,9 +1669,9 @@ body :is(a, button, input, select, textarea):focus-visible {
     color: var(--lumo-navy);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Myanmar", "Myanmar Text", sans-serif;
     font-size: clamp(40px, min(5.4vw, 8.2vh), 70px);
-    font-weight: 830;
-    letter-spacing: -.075em;
-    line-height: .99;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.08;
 }
 
 .human-development h2,
@@ -1679,7 +1679,7 @@ body :is(a, button, input, select, textarea):focus-visible {
 .lumo-explore h2,
 .lumo-explore h3 {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Myanmar", "Myanmar Text", sans-serif;
-    letter-spacing: -.045em;
+    letter-spacing: -.02em;
 }
 
 .human-development .hero-copy > p:not(.hero-note),
@@ -1880,8 +1880,8 @@ body :is(a, button, input, select, textarea):focus-visible {
 .lumo-explore .finder-heading h2 {
     color: var(--lumo-navy);
     font-size: clamp(32px, 4.2vw, 48px);
-    font-weight: 820;
-    line-height: 1.08;
+    font-weight: 700;
+    line-height: 1.12;
 }
 
 .human-development .section-kicker,
@@ -2054,7 +2054,7 @@ body :is(a, button, input, select, textarea):focus-visible {
     .lumo-explore .hero h1 {
         max-width: 100%;
         font-size: clamp(32px, 9.5vw, 52px);
-        letter-spacing: -.05em;
+        letter-spacing: -.02em;
         overflow-wrap: break-word;
     }
 
